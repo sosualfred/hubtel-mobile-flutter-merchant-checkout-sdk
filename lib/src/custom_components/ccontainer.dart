@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CContainer extends StatelessWidget {
   final BorderRadiusGeometry? borderRadius;
@@ -14,7 +13,7 @@ class CContainer extends StatelessWidget {
   final DecorationImage? image;
 
   const CContainer({
-    Key? key,
+    super.key,
     this.borderRadius,
     this.color,
     this.padding,
@@ -25,7 +24,7 @@ class CContainer extends StatelessWidget {
     this.width,
     this.height,
     this.image,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

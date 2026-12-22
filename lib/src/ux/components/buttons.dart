@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core_ui/core_ui.dart';
 import '../../resources/checkout_colors.dart';
@@ -19,15 +19,15 @@ class HBButton extends StatelessWidget {
       onPressed: () => onPressed(),
       color: CheckoutColors.defaultGreenColor,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(
-          Radius.circular(
-            8.0,
-          ),
-        ),
+        borderRadius: BorderRadius.all(Radius.circular(8.0)),
       ),
       child: Padding(
         padding: const EdgeInsets.only(
-            top: 12.0, bottom: 12.0, left: 32.0, right: 32.0),
+          top: 12.0,
+          bottom: 12.0,
+          left: 32.0,
+          right: 32.0,
+        ),
         child: Text(
           label,
           style: const TextStyle(

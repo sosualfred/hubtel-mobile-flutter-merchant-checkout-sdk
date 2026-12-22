@@ -1,5 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core_ui/core_ui.dart';
 
@@ -16,7 +15,9 @@ class CustomRadioIndicator extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-            color: ThemeConfig.themeColor, width: isSelected ? 6 : 2),
+          color: ThemeConfig.themeColor,
+          width: isSelected ? 6 : 2,
+        ),
         color: isSelected ? ThemeConfig.themeColor : HubtelColors.neutral,
       ),
       child: Center(

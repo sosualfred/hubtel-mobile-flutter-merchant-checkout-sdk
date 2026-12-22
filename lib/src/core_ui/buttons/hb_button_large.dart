@@ -1,23 +1,23 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core_ui.dart';
 
 class HBPlainTextButtonLarge extends StatefulWidget {
-  String title;
+  final String title;
 
-  Color enabledTextColor;
+  final Color enabledTextColor;
 
-  Color disabledTextColor;
+  final Color disabledTextColor;
 
-  VoidCallback? buttonAction;
+  final VoidCallback? buttonAction;
 
-  bool isEnabled;
+  final bool isEnabled;
 
-  double? buttonPaddings;
-  double? fontSize;
+  final double? buttonPaddings;
+  final double? fontSize;
 
-  HBPlainTextButtonLarge({
-    Key? key,
+  const HBPlainTextButtonLarge({
+    super.key,
     required this.title,
     required this.enabledTextColor,
     required this.disabledTextColor,
@@ -25,7 +25,7 @@ class HBPlainTextButtonLarge extends StatefulWidget {
     this.isEnabled = true,
     this.buttonPaddings,
     this.fontSize,
-  }) : super(key: key);
+  });
 
   @override
   State<HBPlainTextButtonLarge> createState() => _HBPlainTextButtonLargeState();
@@ -86,8 +86,9 @@ class HBPlainTextButtonLarge extends StatefulWidget {
 class _HBPlainTextButtonLargeState extends State<HBPlainTextButtonLarge> {
   @override
   Widget build(BuildContext context) {
-    final enabledColor =
-        widget.isEnabled ? widget.enabledTextColor : widget.disabledTextColor;
+    final enabledColor = widget.isEnabled
+        ? widget.enabledTextColor
+        : widget.disabledTextColor;
 
     return Padding(
       padding: EdgeInsets.all(widget.buttonPaddings ?? 16.0),

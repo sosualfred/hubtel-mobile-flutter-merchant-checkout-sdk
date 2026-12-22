@@ -1,4 +1,3 @@
-
 class CheckoutRequirements {
   static String customerMsisdn = '';
   static String apiKey = '';

@@ -5,7 +5,7 @@ enum CheckoutHtmlState {
   success, //meaning loading is successful
   loadingBegan, // means loading has began
   htmlLoadingFailed, // means htmlLoading failed
-  transactionComplete // means otp 3ds screen has been interacted with
+  transactionComplete, // means otp 3ds screen has been interacted with
 }
 
 class CheckoutStrings {
@@ -35,7 +35,8 @@ class CheckoutStrings {
 
   static var mandateIdHint = 'Enter Mandate ID';
 
-  static String gMoneyInstructionsHeading = 'Steps to generate a mandate ID on G-Money';
+  static String gMoneyInstructionsHeading =
+      'Steps to generate a mandate ID on G-Money';
   static String gMoneySteps = '''
 1 Dial *422#
 
@@ -198,9 +199,14 @@ class CheckoutStrings {
 ''';
   }
 
-  static String continueCheckout(String orderId, String reference, String jwt,
-      [String? customData]) {
-    String htmlString = '''
+  static String continueCheckout(
+    String orderId,
+    String reference,
+    String jwt, [
+    String? customData,
+  ]) {
+    String htmlString =
+        '''
           <!DOCTYPE html>
           <html lang="en">
             <head>
@@ -279,10 +285,6 @@ class CheckoutStrings {
       r'Your Payment is being processed. Tap on the "Check Again" button to confirm your final payment status ';
   static const pay = 'Pay';
 
-  static const forgot_pin = "Forgot Pin";
-
-  static const hubtel_pin_desc = "Please enter your Hubtel PIN \n to proceed";
-
   static const resetString =
       "For security reasons, all your debit/credit accounts will be removed. You would have to sign in again and set a new pin";
 
@@ -326,31 +328,26 @@ class CheckoutStrings {
 
   static const mtnGh = 'mtn-gh';
 
-  static const vodafone_gh_ussd = 'vodafone-gh-ussd';
-
   static const tigoGh = 'tigo-gh';
 
   static const cardNotPresentVisa = "cardnotpresent-visa";
 
-  static const cardnotpresent_mastercard = "cardnotpresent-mastercard";
-
-  static const card_not_present = "cardnotpresent";
+  static const cardNotPresentMastercard = "cardnotpresent-mastercard";
 
   static const four = "4";
 
   static const five = "5";
 
-  static const BankCard = "Bank Card";
+  static const bankCardChannel = "Bank Card";
 
   static const bankPay = "bankpay";
 
-  static const bank_pay = "Cash / Cheque";
-
+  static const cashOrCheque = "Cash / Cheque";
 
   static String getChannelNameForBankPayment(String cardNumber) {
     return cardNumber.startsWith(CheckoutStrings.four)
         ? CheckoutStrings.cardNotPresentVisa
-        : CheckoutStrings.cardnotpresent_mastercard;
+        : CheckoutStrings.cardNotPresentMastercard;
   }
 
   static const String fullName = 'Full Name';
@@ -374,15 +371,15 @@ class CheckoutStrings {
       'Your account has been verified successfully';
 
   static const other = "Others";
-  static const selectOption =  " Select ";
-  static const shortCode =  " *713# ";
-  static const seeCode =  " to see code. ";
-  static const option_5 =  " Option 5 ";
+  static const selectOption = " Select ";
+  static const shortCode = " *713*90# ";
+  static const seeCode = " to see code. ";
+  static const option_5 = " Option 5 ";
   static const errorText = "Error";
   static const String telecel = "Telecel";
 
   static String beautifyHtml(String html) {
-    if (html.contains("<head>")){
+    if (html.contains("<head>")) {
       return html;
     }
     return '''
@@ -408,5 +405,4 @@ class CheckoutStrings {
           </html>
             ''';
   }
-
 }

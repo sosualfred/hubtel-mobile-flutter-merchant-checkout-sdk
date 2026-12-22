@@ -1,12 +1,11 @@
-
 enum WalletType {
-  Card("card"),
-  Momo("momo"),
-  Gratis("hubtel"),
-  GMoney("GMoney"),
-  Zeepay("Zeepay"),
-  Hubtel("hubtel"),
-  BankPay("BankPay");
+  card("card"),
+  momo("momo"),
+  gratis("hubtel"),
+  gMoney("GMoney"),
+  zeepay("Zeepay"),
+  hubtel("hubtel"),
+  bankPay("BankPay");
 
   const WalletType(this.optionValue);
 

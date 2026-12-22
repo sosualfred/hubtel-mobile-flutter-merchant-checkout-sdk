@@ -3,7 +3,8 @@ class CoreStrings {
 
   static const invalidPhoneNumber = "Invalid phone number";
   static const invalidEmail = "Invalid email address";
-  static const invalidUsername = "Username must be at least 5 characters long and alphanumeric";
+  static const invalidUsername =
+      "Username must be at least 5 characters long and alphanumeric";
   static const invalidInput = "Field can't be empty";
   static const invalidOtpCodeLength = "OTP must be 4 characters long";
   static const invalidOtpCode = "OTP must be 4 characters long";

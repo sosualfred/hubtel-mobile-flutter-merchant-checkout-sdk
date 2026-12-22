@@ -1,4 +1,3 @@
-
 import 'package:socket_io_client/socket_io_client.dart' as socket_io;
 
 class SocketManager {
@@ -18,11 +17,7 @@ class SocketManager {
 
   void joinRoom(String clientReference) {
     final channel = Channel(
-      data: Data(
-        message: "",
-        roomId: "",
-        roomChannel: clientReference,
-      ),
+      data: Data(message: "", roomId: "", roomChannel: clientReference),
       time: DateTime.now().toString(),
       clientId: socketProvider?.id ?? '',
       source: Source(
@@ -86,11 +81,7 @@ class Data {
   final String? roomId;
   final String roomChannel;
 
-  Data({
-    required this.message,
-    this.roomId,
-    required this.roomChannel,
-  });
+  Data({required this.message, this.roomId, required this.roomChannel});
 
   factory Data.fromJson(Map<String, dynamic> json) {
     return Data(
@@ -101,11 +92,7 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'message': message,
-      'roomId': roomId,
-      'roomChannel': roomChannel,
-    };
+    return {'message': message, 'roomId': roomId, 'roomChannel': roomChannel};
   }
 }
 

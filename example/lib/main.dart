@@ -1,66 +1,70 @@
-import 'package:flutter/material.dart';
 import 'package:hubtel_merchant_checkout_sdk/hubtel_merchant_checkout_sdk.dart';
+import 'package:material_ui/material_ui.dart';
+
+// Pass your own credentials when running the example:
+//
+//   flutter run --dart-define=HUBTEL_MERCHANT_ID=... \
+//               --dart-define=HUBTEL_API_KEY=...
+const merchantId = String.fromEnvironment('HUBTEL_MERCHANT_ID');
+const apiKey = String.fromEnvironment('HUBTEL_API_KEY');
 
 void main() {
-  runApp(const MyApp());
+  runApp(const MaterialApp(home: HomePage()));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  // This widget is the root of your application.
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const HomePage(),
-    );
-  }
-}
-
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final hubtelConfig = HubtelCheckoutConfiguration(
-      merchantApiKey:
-          "QTN1akQ1SzpiM2IxMjA1NTEwZmI0NjYzYTdiY2ZmZmUyNmQ1YmIzZA==",
-      merchantID: "1122334",
-      callbackUrl: "www.sdfasd.com",
-    );
-    final purchaseInfo = PurchaseInfo(
-      amount: 0.1,
-      customerPhoneNumber: '0541234567',
-      clientReference: "test1234567890",
-      purchaseDescription: 'Camera',
-    );
-    final themeConfig = ThemeConfig(primaryColor: Colors.black);
+  State<HomePage> createState() => _HomePageState();
+}
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Hubtel Merchant Checkout SDK')),
-      body: Column(
-        children: [
-          const Center(child: Text('Hubtel Merchant Checkout SDK')),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) {
-                    return CheckoutScreen(
-                      purchaseInfo: purchaseInfo,
-                      configuration: hubtelConfig,
-                      themeConfig: themeConfig,
-                    );
-                  },
-                ),
-              );
-            },
-            child: const Text('Pay'),
+class _HomePageState extends State<HomePage> {
+  String status = 'Not paid yet';
+
+  Future<void> pay() async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => CheckoutScreen(
+          purchaseInfo: PurchaseInfo(
+            amount: 0.1,
+            customerPhoneNumber: '0541234567',
+            purchaseDescription: 'Camera',
+            // Every checkout needs a reference that was never used before.
+            clientReference: '${DateTime.now().microsecondsSinceEpoch}',
           ),
-        ],
+          configuration: HubtelCheckoutConfiguration(
+            merchantID: merchantId,
+            merchantApiKey: apiKey,
+            callbackUrl: 'https://example.com/hubtel-callback',
+          ),
+          themeConfig: ThemeConfig(primaryColor: Colors.black),
+        ),
+      ),
+    );
+
+    if (!mounted) return;
+    setState(() {
+      status = result is CheckoutCompletionStatus
+          ? result.status.name
+          : 'Closed without a status';
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Hubtel checkout')),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(status),
+            const SizedBox(height: 16),
+            FilledButton(onPressed: pay, child: const Text('Pay GHS 0.10')),
+          ],
+        ),
       ),
     );
   }

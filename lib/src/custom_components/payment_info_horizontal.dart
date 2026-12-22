@@ -1,14 +1,13 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '/src/utils/utils.dart';
 import '/src/core_ui/core_ui.dart';
 
 class PaymentCardHorizontalInfo extends StatelessWidget {
   const PaymentCardHorizontalInfo({
-    Key? key,
+    super.key,
     required this.detail,
     required this.value,
-  }) : super(key: key);
+  });
 
   final String detail;
   final double? value;
@@ -29,7 +28,7 @@ class PaymentCardHorizontalInfo extends StatelessWidget {
           style: AppTextStyle.body2().copyWith(
             color: HubtelColors.neutral.shade900,
           ),
-        )
+        ),
       ],
     );
   }

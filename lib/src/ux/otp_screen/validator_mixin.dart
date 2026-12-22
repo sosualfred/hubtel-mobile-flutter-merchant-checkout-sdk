@@ -1,5 +1,3 @@
-
-
 import 'package:hubtel_merchant_checkout_sdk/src/utils/core_strings.dart';
 
 mixin ValidatorMixin {

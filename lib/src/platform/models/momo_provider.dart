@@ -1,4 +1,3 @@
-
 import '../../network_manager/serializable.dart';
 
 class MomoProvider implements Serializable {
@@ -15,7 +14,7 @@ class MomoProvider implements Serializable {
     this.alias,
     this.receiveMoneyPromptValue,
     this.directDebitValue,
-    this.preapprovalConfirmValue
+    this.preapprovalConfirmValue,
   });
 
   factory MomoProvider.fromJson(Map<String, dynamic>? json) => MomoProvider(

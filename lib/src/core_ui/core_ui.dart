@@ -14,6 +14,7 @@ export 'app_page.dart';
 export 'app_image_widget.dart';
 export 'app_rich_text.dart';
 export 'card_expiry_formatter.dart';
+export 'checkout_localizations.dart';
 export 'card_number_input_formatter.dart';
 export 'custom_button.dart';
 export 'dimensions.dart';

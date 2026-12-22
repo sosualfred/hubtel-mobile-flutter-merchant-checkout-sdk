@@ -1,7 +1,7 @@
 enum OtherAccountTypes {
-  Hubtel("Hubtel"),
-  GMoney("G-Money"),
-  Zeepay("Zeepay");
+  hubtel("Hubtel"),
+  gMoney("G-Money"),
+  zeepay("Zeepay");
 
   final String rawValue;
 

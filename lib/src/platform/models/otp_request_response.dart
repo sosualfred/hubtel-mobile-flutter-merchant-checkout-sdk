@@ -1,5 +1,3 @@
-
-
 import 'package:hubtel_merchant_checkout_sdk/src/network_manager/network_manager.dart';
 
 class OtpRequestResponse implements Serializable {

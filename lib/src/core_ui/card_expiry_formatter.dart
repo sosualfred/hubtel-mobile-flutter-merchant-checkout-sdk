@@ -1,11 +1,11 @@
-
-
 import 'package:flutter/services.dart';
 
 class CardExpiryFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue, TextEditingValue newValue) {
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     final newValueString = newValue.text;
     String valueToReturn = '';
 

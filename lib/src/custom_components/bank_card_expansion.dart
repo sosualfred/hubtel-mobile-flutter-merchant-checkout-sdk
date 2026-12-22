@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/custom_components/saved_bank_card_form.dart';
 
-import '/src/utils/custom_expansion_widget.dart'
-    as customExpansion;
+import '/src/utils/custom_expansion_widget.dart' as custom_expansion;
 
 import '../core_ui/core_ui.dart';
 import '../platform/models/models.dart';
@@ -14,8 +13,8 @@ import 'custom_components.dart';
 // import 'app_image_asset.dart';
 
 class BankCardExpansionTile extends StatefulWidget {
-  BankCardExpansionTile({
-    Key? key,
+  const BankCardExpansionTile({
+    super.key,
     required this.controller,
     required this.onExpansionChanged,
     required this.isSelected,
@@ -33,9 +32,9 @@ class BankCardExpansionTile extends StatefulWidget {
     required this.cardNumberInputController,
     required this.cardDateInputController,
     required this.cardCvvInputController,
-  }) : super(key: key);
+  });
 
-  final customExpansion.ExpansionTileController controller;
+  final custom_expansion.ExpansionTileController controller;
   final void Function(bool)? onExpansionChanged;
   final bool isSelected;
   final void Function(bool?) onCardSaveChecked;
@@ -64,7 +63,7 @@ class BankCardExpansionTile extends StatefulWidget {
 class _BankCardExpansionTileState extends State<BankCardExpansionTile> {
   List<String> bankCardTypeTabNames = [
     CheckoutStrings.useNewCard,
-    CheckoutStrings.useSavedCard
+    CheckoutStrings.useSavedCard,
   ];
 
   int selectedTabIndex = 0;
@@ -76,17 +75,14 @@ class _BankCardExpansionTileState extends State<BankCardExpansionTile> {
     if (widget.isSelected) {
       autoSelectFirstWallet();
     }
-    return customExpansion.ExpansionTile(
+    return custom_expansion.ExpansionTile(
       controller: widget.controller,
       headerBackgroundColor: widget.isSelected
-          ? ThemeConfig.themeColor.withOpacity(0.3)
+          ? ThemeConfig.themeColor.withValues(alpha: 0.3)
           : Colors.transparent,
       onExpansionChanged: widget.onExpansionChanged,
       maintainState: true,
-      title: Text(
-        CheckoutStrings.bankCard,
-        style: AppTextStyle.body2(),
-      ),
+      title: Text(CheckoutStrings.bankCard, style: AppTextStyle.body2()),
       expandedAlignment: Alignment.topLeft,
       childrenPadding: const EdgeInsets.symmetric(
         horizontal: Dimens.paddingDefault,
@@ -112,9 +108,7 @@ class _BankCardExpansionTileState extends State<BankCardExpansionTile> {
           ),
         ],
       ),
-      leading: CustomRadioIndicator(
-        isSelected: widget.isSelected,
-      ),
+      leading: CustomRadioIndicator(isSelected: widget.isSelected),
       leadingWidth: Dimens.iconMedium,
       titleAlignment: ListTileTitleAlignment.center,
       children: [

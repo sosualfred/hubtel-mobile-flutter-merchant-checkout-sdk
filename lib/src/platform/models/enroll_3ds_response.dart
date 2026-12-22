@@ -23,7 +23,7 @@ class Enroll3dsResponse implements Serializable {
     this.jwt,
     this.cardStatus,
     this.html,
-    this.processor
+    this.processor,
   });
 
   Enroll3dsResponse.fromJson(Map<String, dynamic>? json) {
@@ -37,7 +37,6 @@ class Enroll3dsResponse implements Serializable {
     cardStatus = json?['cardStatus'];
     html = json?['html'];
     processor = json?['processor'];
-
   }
 
   @override

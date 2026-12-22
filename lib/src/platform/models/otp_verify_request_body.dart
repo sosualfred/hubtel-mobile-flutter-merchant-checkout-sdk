@@ -1,4 +1,3 @@
-
 import '../../network_manager/network_manager.dart';
 
 class OtpBodyRequest implements Serializable {
@@ -24,8 +23,3 @@ class OtpBodyRequest implements Serializable {
     };
   }
 }
-
-
-
-
-

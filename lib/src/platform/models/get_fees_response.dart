@@ -6,11 +6,7 @@ class NewGetFeesResponse implements Serializable {
   final double? amountPayable;
   final String? checkoutType;
 
-  NewGetFeesResponse({
-     this.fees,
-     this.amountPayable,
-     this.checkoutType,
-  });
+  NewGetFeesResponse({this.fees, this.amountPayable, this.checkoutType});
 
   @override
   Map<String, dynamic> toMap() {

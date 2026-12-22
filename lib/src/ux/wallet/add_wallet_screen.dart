@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '/src/extensions/widget_extensions.dart';
 import '/src/utils/utils.dart';
 import '/src/network_manager/network_manager.dart';
@@ -56,16 +56,12 @@ class _AddWalletScreenState extends State<AddWalletScreen> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(
-                  height: Dimens.paddingLarge,
-                ),
+                const SizedBox(height: Dimens.paddingLarge),
                 Text(
                   CheckoutStrings.mobileMoneyNumber,
                   style: AppTextStyle.body2(),
                 ),
-                const SizedBox(
-                  height: Dimens.paddingSmall,
-                ),
+                const SizedBox(height: Dimens.paddingSmall),
                 ValueListenableBuilder(
                   builder: (context, uiModel, child) {
                     return InputField(
@@ -83,16 +79,12 @@ class _AddWalletScreenState extends State<AddWalletScreen> {
                   },
                   valueListenable: state,
                 ),
-                const SizedBox(
-                  height: Dimens.paddingDefault,
-                ),
+                const SizedBox(height: Dimens.paddingDefault),
                 Text(
                   CheckoutStrings.selectNetwork,
                   style: AppTextStyle.body1(),
                 ),
-                const SizedBox(
-                  height: Dimens.paddingSmall,
-                ),
+                const SizedBox(height: Dimens.paddingSmall),
                 SizedBox(
                   height: 140.0,
                   child: ValueListenableBuilder(
@@ -104,11 +96,12 @@ class _AddWalletScreenState extends State<AddWalletScreen> {
                           return Column(
                             children: [
                               CircleImage(
-                                imageProvider:
-                                    AssetImage(state.providers[index].$2),
+                                imageProvider: AssetImage(
+                                  state.providers[index].$2,
+                                ),
                                 borderColor: state.value.selectedIndex == index
                                     ? ThemeConfig.themeColor
-                                    : Colors.transparent.withOpacity(0.1),
+                                    : Colors.transparent.withValues(alpha: 0.1),
                                 onTap: () {
                                   state.value.selectedIndex = index;
                                   state.onProviderSelected(index);
@@ -120,21 +113,22 @@ class _AddWalletScreenState extends State<AddWalletScreen> {
                               Text(
                                 state.providers[index].$1,
                                 style: AppTextStyle.body1(),
-                              )
+                              ),
                             ],
                           );
                         },
                         itemCount: state.providers.length,
                         separatorBuilder: (BuildContext context, int index) {
                           return const Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 20.0));
+                            padding: EdgeInsets.symmetric(horizontal: 20.0),
+                          );
                         },
                         // padding: const EdgeInsets.symmetric(horizontal: 20.0),
                       );
                     },
                     valueListenable: state,
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -143,11 +137,12 @@ class _AddWalletScreenState extends State<AddWalletScreen> {
     );
   }
 
-  _addMobileWallet() async {
+  Future<void> _addMobileWallet() async {
     final request = AddMobileWalletBody(
-        accountNo: state.value.mobileNumber,
-        provider: state.value.provider,
-        customerMobileNumber: CheckoutRequirements.customerMsisdn);
+      accountNo: state.value.mobileNumber,
+      provider: state.value.provider,
+      customerMobileNumber: CheckoutRequirements.customerMsisdn,
+    );
 
     widget.showLoadingDialog(context: context, text: "Please Wait");
 
@@ -159,67 +154,35 @@ class _AddWalletScreenState extends State<AddWalletScreen> {
 
     if (response.state == UiState.success) {
       widget.showPromptDialog(
-          context: context,
-          title: "Success",
-          subtitle: response.message,
-          buttonAction: () => {Navigator.pop(context), Navigator.pop(context, true)},
-          buttonTitle: "OKAY");
+        context: context,
+        title: "Success",
+        subtitle: response.message,
+        buttonAction: () => {
+          Navigator.pop(context),
+          Navigator.pop(context, true),
+        },
+        buttonTitle: "OKAY",
+      );
     } else {
-      widget.showErrorDialog(context: context, message: response.message, onOkayTap:(){ Navigator.pop(context);});
+      widget.showErrorDialog(
+        context: context,
+        message: response.message,
+        onOkayTap: () {
+          Navigator.pop(context);
+        },
+      );
     }
   }
 }
 
 class AddWalletUiModel {
-  String _mobileNumber = '';
-  String _provider = '';
-  int _selectedIndex = -1;
-  bool _isButtonLoading = false;
-  bool _isButtonEnabled = false;
-  bool _showLoadingDialog = false;
-  List<Wallet> _wallets = [];
-
-  String get mobileNumber => _mobileNumber;
-
-  set mobileNumber(String value) {
-    _mobileNumber = value;
-  }
-
-  String get provider => _provider;
-
-  set provider(String value) {
-    _provider = value;
-  }
-
-  int get selectedIndex => _selectedIndex;
-
-  set selectedIndex(int value) {
-    _selectedIndex = value;
-  }
-
-  bool get isButtonLoading => _isButtonLoading;
-
-  set isButtonLoading(bool value) {
-    _isButtonLoading = value;
-  }
-
-  bool get isButtonEnabled => _isButtonEnabled;
-
-  set isButtonEnabled(bool value) {
-    _isButtonEnabled = value;
-  }
-
-  bool get showLoadingDialog => _showLoadingDialog;
-
-  set showLoadingDialog(bool value) {
-    _showLoadingDialog = value;
-  }
-
-  List<Wallet> get wallets => _wallets;
-
-  set wallets(List<Wallet> value) {
-    _wallets = value;
-  }
+  String mobileNumber = '';
+  String provider = '';
+  int selectedIndex = -1;
+  bool isButtonLoading = false;
+  bool isButtonEnabled = false;
+  bool showLoadingDialog = false;
+  List<Wallet> wallets = [];
 }
 
 class AddWalletScreenState extends ValueNotifier<AddWalletUiModel> {
@@ -233,39 +196,38 @@ class AddWalletScreenState extends ValueNotifier<AddWalletUiModel> {
     (CheckoutStrings.airtelDashTigo, CheckoutDrawables.airtelTigo),
   ];
 
-  onNumberChanged(String number) {
+  void onNumberChanged(String number) {
     value.mobileNumber = number;
     enableButton();
   }
 
-  onProviderSelected(int index) {
+  void onProviderSelected(int index) {
     assert(index < providers.length);
     value.provider = getChannel(channel: providers[index].$1);
     enableButton();
     notifyListeners();
   }
 
-  String getChannel({required String channel}){
-  switch(channel){
-    case (CheckoutStrings.telecel):
-      return "vodafone";
-    case CheckoutStrings.mtn:
-      return "mtn";
-    case CheckoutStrings.airtelTigo || CheckoutStrings.airtelDashTigo:
-      return 'airteltigo';
-  default:
-    return 'mtn';
-
+  String getChannel({required String channel}) {
+    switch (channel) {
+      case (CheckoutStrings.telecel):
+        return "vodafone";
+      case CheckoutStrings.mtn:
+        return "mtn";
+      case CheckoutStrings.airtelTigo || CheckoutStrings.airtelDashTigo:
+        return 'airteltigo';
+      default:
+        return 'mtn';
+    }
   }
-  }
 
-  enableButton() {
+  void enableButton() {
     value.isButtonEnabled =
-    value.provider.isNotEmpty && value.mobileNumber.length >= 10;
+        value.provider.isNotEmpty && value.mobileNumber.length >= 10;
     notifyListeners();
   }
 
-  onLoadingToggled() {
+  void onLoadingToggled() {
     value.isButtonEnabled = !value.isButtonEnabled;
   }
 
@@ -273,7 +235,7 @@ class AddWalletScreenState extends ValueNotifier<AddWalletUiModel> {
 
   Future<void> addWallet() async {}
 
-  reset() {
+  void reset() {
     dispose();
   }
 }

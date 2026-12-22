@@ -1,44 +1,45 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core_ui.dart';
 
 class HBButtonLarge extends StatefulWidget {
-  bool isEnabled;
+  final bool isEnabled;
 
-  String title;
+  final String title;
 
-  Color enabledBgColor;
+  final Color enabledBgColor;
 
-  Color disabledBgColor;
+  final Color disabledBgColor;
 
-  Color enabledTitleColor;
+  final Color enabledTitleColor;
 
-  Color disabledTitleColor;
+  final Color disabledTitleColor;
 
-  VoidCallback? buttonAction;
+  final VoidCallback? buttonAction;
 
-  double? buttonPaddings;
+  final double? buttonPaddings;
 
-  HBButtonLarge(
-      {Key? key,
-      required this.title,
-      required this.enabledBgColor,
-      required this.disabledBgColor,
-      required this.enabledTitleColor,
-      required this.disabledTitleColor,
-      this.isEnabled = true,
-      required this.buttonAction,
-      this.buttonPaddings})
-      : super(key: key);
+  const HBButtonLarge({
+    super.key,
+    required this.title,
+    required this.enabledBgColor,
+    required this.disabledBgColor,
+    required this.enabledTitleColor,
+    required this.disabledTitleColor,
+    this.isEnabled = true,
+    required this.buttonAction,
+    this.buttonPaddings,
+  });
 
   @override
   State<HBButtonLarge> createState() => _HBButtonLargeState();
 
-  factory HBButtonLarge.createTealButton(
-      {required String title,
-      required VoidCallback? buttonAction,
-      required bool isEnabled,
-      double? padding}) {
+  factory HBButtonLarge.createTealButton({
+    required String title,
+    required VoidCallback? buttonAction,
+    required bool isEnabled,
+    double? padding,
+  }) {
     return HBButtonLarge(
       title: title,
       enabledBgColor: HubtelColors.teal,
@@ -73,20 +74,15 @@ class _HBButtonLargeState extends State<HBButtonLarge> {
           child: Text(
             widget.title,
             style: TextStyle(
-                color: widget.isEnabled
-                    ? widget.enabledTitleColor
-                    : widget.disabledTitleColor,
-                fontSize: 16,
-                fontWeight: FontWeight.bold),
+              color: widget.isEnabled
+                  ? widget.enabledTitleColor
+                  : widget.disabledTitleColor,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
       ),
     );
-  }
-
-  void enableButton({required bool activate}) {
-    setState(() {
-      widget.isEnabled = activate;
-    });
   }
 }

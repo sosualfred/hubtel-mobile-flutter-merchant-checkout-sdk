@@ -1,6 +1,4 @@
-
-
-enum CheckoutType{
+enum CheckoutType {
   receivemoneyprompt("receivemoneyprompt"),
   directdebit("directdebit"),
   preapprovalconfirm("directdebit");

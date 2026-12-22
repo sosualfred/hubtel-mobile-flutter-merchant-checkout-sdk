@@ -1,7 +1,6 @@
-import 'dart:developer';
 import 'dart:io';
-import 'package:flutter/material.dart';
-import 'package:html_to_pdf_plus/html_to_pdf_plus.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_native_html_to_pdf/flutter_native_html_to_pdf.dart';
 
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
@@ -15,10 +14,10 @@ import 'bank_pay_status_screen.dart';
 
 class BankPayReceiptScreen extends StatefulWidget {
   const BankPayReceiptScreen({
-    Key? key,
+    super.key,
     required this.mobileMoneyResponse,
     required this.businessDetails,
-  }) : super(key: key);
+  });
 
   final String generatedPdfFilePath = '';
   final MomoResponse mobileMoneyResponse;
@@ -86,26 +85,17 @@ class _BankPayReceiptScreenState extends State<BankPayReceiptScreen> {
   }
 
   Future<void> generatePdfFromHtml(String htmlContent) async {
-    log('${widget.mobileMoneyResponse}', name: '$runtimeType');
-
     widget.showLoadingDialog(context: context, text: "Downloading");
     Directory? appDocDir = await getApplicationDocumentsDirectory();
     final targetPath = appDocDir.path;
     final targetFileName =
         "${widget.businessDetails.businessName}_${widget.mobileMoneyResponse.customerName}_${DateTime.now()}";
 
-    final generatedPdfFile = await HtmlToPdf.convertFromHtmlContent(
-      configuration: PdfConfiguration(
-        targetDirectory: targetPath,
-        targetName: targetFileName,
-        printSize: PrintSize.A4,
-        printOrientation: PrintOrientation.Portrait,
-        linksClickable: true,
-      ),
-      htmlContent: htmlContent,
+    final generatedPdfFile = await HtmlToPdfConverter().convertHtmlToPdf(
+      html: htmlContent,
+      targetDirectory: targetPath,
+      targetName: targetFileName,
     );
-    log('$generatedPdfFile', name: '$runtimeType');
-
     await OpenFilex.open(generatedPdfFile.path);
 
     if (!mounted) return;
@@ -114,7 +104,7 @@ class _BankPayReceiptScreenState extends State<BankPayReceiptScreen> {
 
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const BankPayStatusScreen()),
+      CheckoutPageRoute(builder: (context) => const BankPayStatusScreen()),
     );
   }
 }

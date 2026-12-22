@@ -1,108 +1,83 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
 import 'dart:io';
+
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core_ui.dart';
 
 class AppImageWidget extends StatelessWidget {
-  String? imageUrl;
-  File? file;
-  AssetImage? image;
-  AssetImage? placeHolder;
-  AssetImage? errorImage;
-  double width;
-  double height;
-  double? borderRadius;
-  BoxFit? boxFit;
+  final String? imageUrl;
+  final File? file;
+  final AssetImage? image;
+  final double width;
+  final double height;
+  final double? borderRadius;
+  final BoxFit? boxFit;
 
-  AppImageWidget({
-    Key? key,
+  const AppImageWidget({
+    super.key,
     required this.imageUrl,
-    required this.placeHolder,
-    required this.errorImage,
     this.borderRadius,
     this.width = Dimens.lgIconSize,
     this.height = Dimens.lgIconSize,
     this.boxFit,
-  }) : super(key: key);
+  }) : file = null,
+       image = null;
 
-  AppImageWidget.local({
-    Key? key,
+  const AppImageWidget.local({
+    super.key,
     required this.image,
     this.width = Dimens.lgIconSize,
     this.height = Dimens.lgIconSize,
     this.borderRadius,
     this.boxFit,
-  }) : super(key: key);
+  }) : imageUrl = null,
+       file = null;
 
-  AppImageWidget.file(
-      {Key? key,
-      required this.file,
-      this.width = Dimens.lgIconSize,
-      this.height = Dimens.lgIconSize})
-      : super(key: key);
+  const AppImageWidget.file({
+    super.key,
+    required this.file,
+    this.width = Dimens.lgIconSize,
+    this.height = Dimens.lgIconSize,
+  }) : imageUrl = null,
+       image = null,
+       borderRadius = null,
+       boxFit = BoxFit.cover;
 
   @override
   Widget build(BuildContext context) {
-    if (image != null) {
-      return ClipRRect(
-          borderRadius: BorderRadius.circular(borderRadius ?? 8.0),
-          child: Image(
-            image: image ?? const AssetImage('assetName'),
-            width: width,
-            height: height,
-            fit: boxFit,
-            errorBuilder: (context, o, s) {
-              return Container(
-                color: HubtelColors.neutral,
-                width: width,
-                height: height,
-              );
-            },
-          ));
-    }
-
-    if (file != null) {
-      return ClipRRect(
-          borderRadius: BorderRadius.circular(8.0),
-          child: Image.file(
-            file ?? File(''),
-            width: width,
-            height: height,
-            fit: BoxFit.cover,
-            errorBuilder: (context, o, s) {
-              return Container(
-                color: HubtelColors.neutral,
-                width: width,
-                height: height,
-              );
-            },
-          ));
-    }
+    final placeholder = Container(
+      color: HubtelColors.neutral,
+      width: width,
+      height: height,
+    );
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius ?? 8.0),
-      child: imageUrl?.isNotEmpty == true
-          ? CachedNetworkImage(
-              imageUrl: imageUrl ?? '',
-              width: width,
-              height: height,
-              fit: boxFit ?? BoxFit.cover,
-              errorWidget: (context, o, s) {
-                return Image(
-                  image: errorImage ?? const AssetImage(''),
-                  // TODO: replace with a placeholder image
-                  width: width,
-                  height: height,
-                );
-              },
-            )
-          : Image(
-              image: errorImage ?? const AssetImage(''),
-              // TODO: replace with a placeholder image
-              width: width,
-              height: height,
-            ),
+      child: switch ((image, file, imageUrl)) {
+        (final image?, _, _) => Image(
+          image: image,
+          width: width,
+          height: height,
+          fit: boxFit,
+          errorBuilder: (_, _, _) => placeholder,
+        ),
+        (_, final file?, _) => Image.file(
+          file,
+          width: width,
+          height: height,
+          fit: boxFit,
+          errorBuilder: (_, _, _) => placeholder,
+        ),
+        (_, _, final url?) when url.isNotEmpty => CachedNetworkImage(
+          imageUrl: url,
+          width: width,
+          height: height,
+          fit: boxFit ?? BoxFit.cover,
+          errorWidget: (_, _, _) => placeholder,
+        ),
+        _ => placeholder,
+      },
     );
   }
 }

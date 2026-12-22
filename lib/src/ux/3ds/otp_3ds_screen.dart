@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/utils/socket_manager.dart';
 import '/src/extensions/widget_extensions.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -17,18 +16,15 @@ class WebCheckoutPageData {
     required this.orderId,
     required this.reference,
     this.customData,
-    this.html
+    this.html,
   });
 }
 
 class CheckoutWebViewWidget extends StatefulWidget {
   // CheckoutPurchase checkoutPurchase;
-  WebCheckoutPageData pageData;
+  final WebCheckoutPageData pageData;
 
-  CheckoutWebViewWidget({
-    Key? key,
-    required this.pageData,
-  }) : super(key: key);
+  const CheckoutWebViewWidget({super.key, required this.pageData});
 
   @override
   State<CheckoutWebViewWidget> createState() => _CheckoutWebViewWidgetState();
@@ -44,32 +40,35 @@ class _CheckoutWebViewWidgetState extends State<CheckoutWebViewWidget> {
     super.initState();
 
     final socket = SocketManager(clientReference: widget.pageData.reference);
-    socket.listen(widget.pageData.reference, onEventListened: (event) {
-      Navigator.pop(context, true);
-      socket.disposeSocket();
-    });
+    socket.listen(
+      widget.pageData.reference,
+      onEventListened: (event) {
+        Navigator.pop(context, true);
+        socket.disposeSocket();
+      },
+    );
 
     controller = WebViewController()
-      ..loadHtmlString(
-        widget.pageData.html ?? ""
-      )
+      ..loadHtmlString(widget.pageData.html ?? "")
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..addJavaScriptChannel(
         'TransactionComplete',
         onMessageReceived: (message) {
-          if (message.message == CheckoutHtmlState.transactionComplete.toString()) {
+          if (message.message ==
+              CheckoutHtmlState.transactionComplete.toString()) {
             // TODO : Go back and go to the check status screen
             // Navigator.pop(context, true);
-
-
-          } else if (message.message == CheckoutHtmlState.htmlLoadingFailed) {
+          } else if (message.message ==
+              CheckoutHtmlState.htmlLoadingFailed.toString()) {
             if (!mounted) return;
-           Navigator.pop(context);
+            Navigator.pop(context);
 
             widget.showErrorDialog(
               context: context,
               message: "Something unexpected happened",
-              onOkayTap: (){Navigator.pop(context);}
+              onOkayTap: () {
+                Navigator.pop(context);
+              },
             );
           }
         },
@@ -80,13 +79,11 @@ class _CheckoutWebViewWidgetState extends State<CheckoutWebViewWidget> {
   Widget build(BuildContext context) {
     return AppPage(
       pageDecoration: PageDecoration(backgroundColor: Colors.transparent),
-      onBackPressed: (){
-         Navigator.pop(context);
-         Navigator.pop(context);
+      onBackPressed: () {
+        Navigator.pop(context);
+        Navigator.pop(context);
       },
-      body: WebViewWidget(
-        controller: controller,
-      ),
+      body: WebViewWidget(controller: controller),
     );
   }
 }

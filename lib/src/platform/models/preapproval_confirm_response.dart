@@ -1,4 +1,3 @@
-
 import '../../network_manager/network_manager.dart';
 
 class PreApprovalResponse implements Serializable {

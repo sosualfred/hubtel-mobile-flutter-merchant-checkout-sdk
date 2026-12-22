@@ -13,10 +13,6 @@ class VerifyOtpBody implements Serializable {
 
   @override
   Map<String, dynamic> toMap() {
-    return {
-      'requestId': requestId,
-      'msisdn': msisdn,
-      'otpCode': otpCode
-    };
+    return {'requestId': requestId, 'msisdn': msisdn, 'otpCode': otpCode};
   }
 }

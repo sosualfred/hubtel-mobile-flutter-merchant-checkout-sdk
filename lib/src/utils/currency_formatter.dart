@@ -1,5 +1,3 @@
-
-
 import 'package:intl/intl.dart';
 import '/src/utils/string_extensions.dart';
 
@@ -14,10 +12,7 @@ extension NumberCurrencyFormatter on double? {
     return 0.0.formatWithDelimiters();
   }
 
-  String formatMoney({
-    String? displayCurrency,
-    bool includeDecimals = true,
-  }) {
+  String formatMoney({String? displayCurrency, bool includeDecimals = true}) {
     final formatted = (this ?? 0.0).formatWithDelimiters();
     final integerDecimalParts = formatted.split(".");
 
@@ -29,9 +24,7 @@ extension NumberCurrencyFormatter on double? {
     return "${displayCurrency ?? "GHS"} ${integerDecimalParts[0]}.$decimalPart";
   }
 
-  String formatDoubleToString({
-    bool includeDecimals = true,
-  }){
+  String formatDoubleToString({bool includeDecimals = true}) {
     final formatted = (this ?? 0.0).formatWithDelimiters();
     final integerDecimalParts = formatted.split(".");
 
@@ -59,10 +52,7 @@ extension NumberCurrencyFormatter on double? {
 }
 
 extension StringCurrencyFormatter on String? {
-  String formatMoney({
-    String? displayCurrency,
-    bool includeDecimals = false,
-  }) {
+  String formatMoney({String? displayCurrency, bool includeDecimals = false}) {
     if (this != null) {
       final stringAsDouble = this!.toDouble();
       return stringAsDouble.formatMoney(
@@ -76,10 +66,9 @@ extension StringCurrencyFormatter on String? {
     );
   }
 }
+
 extension CurrencyFormatter on double {
-  String formatDoubleToString({
-    bool includeDecimals = true,
-  }){
+  String formatDoubleToString({bool includeDecimals = true}) {
     final formatted = (this).formatWithDelimiters();
     final integerDecimalParts = formatted.split(".");
 

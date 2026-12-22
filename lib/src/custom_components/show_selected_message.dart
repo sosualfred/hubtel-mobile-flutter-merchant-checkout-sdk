@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../resources/resources.dart';
 import '/src/core_ui/core_ui.dart';
 import '/src/platform/models/models.dart';
@@ -16,8 +16,9 @@ Widget showSelectedProviderMessage({required MomoProvider selectedProvider}) {
             style: AppTextStyle.body2().copyWith(fontWeight: FontWeight.bold),
           ),
           TextSpan(
-              text: CheckoutStrings.paymentWithMomoInfoTail,
-              style: AppTextStyle.body2()),
+            text: CheckoutStrings.paymentWithMomoInfoTail,
+            style: AppTextStyle.body2(),
+          ),
         ],
       );
     case CheckoutStrings.vodafoneCash:

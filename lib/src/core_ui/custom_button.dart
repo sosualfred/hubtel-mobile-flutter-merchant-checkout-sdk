@@ -1,32 +1,32 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core_ui.dart';
 
 enum HubtelButtonStyle { outlined, solid }
 
 class CustomButton extends StatefulWidget {
-  String title;
+  final String title;
 
-  HubtelButtonStyle style;
+  final HubtelButtonStyle style;
 
-  Color? isEnabledBgColor;
+  final Color? isEnabledBgColor;
 
-  Color? isDisabledBgColor;
+  final Color? isDisabledBgColor;
 
-  bool isEnabled;
+  final bool isEnabled;
 
-  Color? enabledTitleColor;
+  final Color? enabledTitleColor;
 
-  Color? disabledTitleColor;
+  final Color? disabledTitleColor;
 
-  Function buttonAction;
+  final Function buttonAction;
 
-  double? width;
+  final double? width;
 
-  bool loading;
+  final bool loading;
 
-  CustomButton({
-    Key? key,
+  const CustomButton({
+    super.key,
     required this.title,
     this.isEnabled = true,
     this.loading = false,
@@ -37,7 +37,7 @@ class CustomButton extends StatefulWidget {
     this.enabledTitleColor,
     this.disabledTitleColor,
     this.width,
-  }) : super(key: key);
+  });
 
   @override
   State<CustomButton> createState() => _CustomButtonState();
@@ -63,14 +63,12 @@ class _CustomButtonState extends State<CustomButton> {
         ? widget.isEnabledBgColor ?? HubtelColors.teal
         : widget.isDisabledBgColor ?? HubtelColors.neutral.shade400;
     return OutlinedButton(
-      onPressed: widget.isEnabled ? widget.buttonAction() : null,
+      onPressed: widget.isEnabled ? () => widget.buttonAction() : null,
       style: OutlinedButton.styleFrom(
         foregroundColor: enabledColor,
         side: BorderSide(color: enabledColor, width: 1),
         padding: const EdgeInsets.symmetric(vertical: 16),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
       child: Text(
         widget.title,
@@ -97,7 +95,7 @@ class _CustomButtonState extends State<CustomButton> {
             ? const SizedBox(
                 height: Dimens.paddingDefault,
                 width: Dimens.paddingDefault,
-                child: LoadingIndicator(
+                child: CheckoutLoadingIndicator(
                   loaderColor: HubtelColors.white,
                   strokeWidth: Dimens.two,
                 ),
@@ -106,18 +104,13 @@ class _CustomButtonState extends State<CustomButton> {
                 widget.title,
                 style: AppTextStyle.body1().copyWith(
                   color: widget.isEnabled
-                      ? widget.enabledTitleColor ?? HubtelColors.neutral.shade100
+                      ? widget.enabledTitleColor ??
+                            HubtelColors.neutral.shade100
                       : widget.disabledTitleColor ?? HubtelColors.neutral,
                   fontWeight: FontWeight.bold,
                 ),
               ),
       ),
     );
-  }
-
-  void activateButton(bool value) {
-    setState(() {
-      widget.isEnabled = value;
-    });
   }
 }

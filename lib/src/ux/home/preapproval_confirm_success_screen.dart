@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '/src/core_ui/core_ui.dart';
 import '/src/platform/models/models.dart';
@@ -6,18 +6,15 @@ import '/src/resources/resources.dart';
 import '/src/utils/utils.dart';
 
 class PreApprovalConfirmSuccessScreen extends StatelessWidget {
-  String walletName;
+  final String walletName;
 
-  double amount;
+  final double amount;
 
-
-
-  PreApprovalConfirmSuccessScreen(
-      {Key? key,
-      required this.walletName,
-      required this.amount,
- })
-      : super(key: key);
+  const PreApprovalConfirmSuccessScreen({
+    super.key,
+    required this.walletName,
+    required this.amount,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +27,12 @@ class PreApprovalConfirmSuccessScreen extends StatelessWidget {
           title: 'AGREE AND CONTINUE',
           isEnabled: true,
           buttonAction: () {
-            final checkoutCompletion = CheckoutCompletionStatus(status: UnifiedCheckoutPaymentStatus.paymentSuccess, transactionId: "");
-           Navigator.pop(context);
-           Navigator.pop(context, checkoutCompletion);
+            final checkoutCompletion = CheckoutCompletionStatus(
+              status: UnifiedCheckoutPaymentStatus.paymentSuccess,
+              transactionId: "",
+            );
+            Navigator.pop(context);
+            Navigator.pop(context, checkoutCompletion);
           },
           style: HubtelButtonStyle.solid,
           isEnabledBgColor: ThemeConfig.themeColor,
@@ -57,7 +57,7 @@ class PreApprovalConfirmSuccessScreen extends StatelessWidget {
               "Your $walletName will be debited with ${amount.formatMoney()} after your order is confirmed.",
               textAlign: TextAlign.center,
               style: AppTextStyle.body2().copyWith(fontWeight: FontWeight.w700),
-            )
+            ),
           ],
         ),
       ),

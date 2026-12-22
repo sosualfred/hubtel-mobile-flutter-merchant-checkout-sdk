@@ -1,127 +1,103 @@
-import 'dart:developer';
-
-import 'package:flutter/material.dart';
-import 'package:hubtel_merchant_checkout_sdk/src/extensions/widget_extensions.dart';
-import 'package:hubtel_merchant_checkout_sdk/src/resources/checkout_strings.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core_ui/core_ui.dart';
+import '../../extensions/widget_extensions.dart';
 import '../../network_manager/network_manager.dart';
 import '../../platform/models/models.dart';
 import '../view_model/checkout_view_model.dart';
 import 'checkout_home_screen.dart';
 
-enum CheckoutPaymentStatus { success, cancelled }
-
+/// The Hubtel checkout, from choosing a payment method to the final status.
+///
+/// Push it as a route. It pops with a [CheckoutCompletionStatus], or with
+/// `null` if the customer leaves before a status is known:
+///
+/// ```dart
+/// final result = await Navigator.push(
+///   context,
+///   MaterialPageRoute(
+///     builder: (context) => CheckoutScreen(
+///       purchaseInfo: purchaseInfo,
+///       configuration: configuration,
+///     ),
+///   ),
+/// );
+/// ```
 class CheckoutScreen extends StatefulWidget {
-  final String? accessToken = '';
-
-  // late final Function(CheckoutPaymentStatus)? checkoutCompleted;
-
-  late final PurchaseInfo purchaseInfo;
-
-  late final HubtelCheckoutConfiguration configuration;
-
-  late final ThemeConfig? themeConfig;
-
-
-  late final List<BankCardData>? savedBankCards;
-
-  final viewModel = CheckoutViewModel();
-
-
-
-  // late final Function(PaymentStatus) onCheckoutComplete;
-
-  Color? _primaryColor;
-
+  /// Creates a checkout for [purchaseInfo], paid to the merchant in
+  /// [configuration].
   CheckoutScreen({
-    Key? key,
+    super.key,
     required this.purchaseInfo,
     required this.configuration,
     this.savedBankCards,
     this.themeConfig,
-  }) : super(key: key) {
+  }) {
     CheckoutRequirements.customerMsisdn = purchaseInfo.customerMsisdn;
     CheckoutRequirements.apiKey = configuration.merchantApiKey;
     CheckoutRequirements.merchantId = configuration.merchantID;
     CheckoutRequirements.callbackUrl = configuration.callbackUrl;
   }
 
+  /// What the customer is paying for.
+  final PurchaseInfo purchaseInfo;
+
+  /// The merchant account that receives the payment.
+  final HubtelCheckoutConfiguration configuration;
+
+  /// The checkout's colors. Defaults to Hubtel teal.
+  final ThemeConfig? themeConfig;
+
+  /// Cards to offer in addition to those the customer saved on this device.
+  final List<BankCardData>? savedBankCards;
+
   @override
   State<CheckoutScreen> createState() => _CheckoutScreenState();
 }
 
 class _CheckoutScreenState extends State<CheckoutScreen> {
-  Future<UiResult<ChannelFetchResponse>>? result;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-  }
-
-  void onNewCardInputComplete() async {}
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-     result = widget.viewModel.fetchChannels();
-  }
-
-
+  final Future<UiResult<ChannelFetchResponse>> result = CheckoutViewModel()
+      .fetchChannels();
 
   @override
   Widget build(BuildContext context) {
-    ThemeConfig.themeColor = widget.themeConfig!.primaryColor;
-    return MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => CheckoutViewModel())],
-      child: Container(
-        color: Colors.white,
-        child: FutureBuilder<UiResult<ChannelFetchResponse>>(
-          future: result,
-          builder: (context,
-              AsyncSnapshot<UiResult<ChannelFetchResponse>> snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return Center(
+    ThemeConfig.themeColor =
+        widget.themeConfig?.primaryColor ?? HubtelColors.teal;
+    return CheckoutLocalizations(
+      child: ChangeNotifierProvider(
+        create: (_) => CheckoutViewModel(),
+        child: ColoredBox(
+          color: Colors.white,
+          child: FutureBuilder(
+            future: result,
+            builder: (context, snapshot) {
+              final channels = snapshot.data;
+              if (channels == null) {
+                return Center(
                   child: CircularProgressIndicator(
-                color: ThemeConfig.themeColor,
-              ));
-            } else {
-              if (snapshot.hasData) {
-                print("Here ${snapshot.data?.state}");
-                final businessInfo = snapshot.data?.data?.getBusinessInfo() ??
-                    BusinessInfo(
-                      businessName: 'businessName',
-                      businessImageUrl: 'businessImageUrl',
-                    );
-                if (snapshot.data?.state == UiState.success){
-                  return CheckoutHomeScreen(
-                    checkoutPurchase: widget.purchaseInfo,
-                    businessInfo: businessInfo,
-                    themeConfig: widget.themeConfig ??
-                        ThemeConfig(
-                          primaryColor: HubtelColors.teal,
-                        ),
-                    savedBankCards: widget.savedBankCards,
-                  );
-                }else{
-                  return getErrorDialog(message: "Something went wrong while configuring business", context: context);
-                }
-
-
+                    color: ThemeConfig.themeColor,
+                  ),
+                );
               }
-            }
-            return Center(
-              child: CircularProgressIndicator(
-                  color: ThemeConfig.themeColor,
-                  backgroundColor: Colors.teal[500]),
-            );
-          },
+              if (channels.state != UiState.success) {
+                return getErrorDialog(
+                  message: "Something went wrong while configuring business",
+                  context: context,
+                );
+              }
+              return CheckoutHomeScreen(
+                checkoutPurchase: widget.purchaseInfo,
+                businessInfo:
+                    channels.data?.getBusinessInfo() ??
+                    BusinessInfo(businessName: '', businessImageUrl: ''),
+                themeConfig: widget.themeConfig,
+                savedBankCards: widget.savedBankCards,
+              );
+            },
+          ),
         ),
       ),
     );
   }
 }
-
-

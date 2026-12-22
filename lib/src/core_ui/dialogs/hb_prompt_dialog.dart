@@ -1,20 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core_ui.dart';
 
 class HBPromptDialog extends StatelessWidget {
-  String title;
-  String subtitle;
-  String buttonTitle;
-  VoidCallback? buttonAction;
+  final String title;
+  final String subtitle;
+  final String buttonTitle;
+  final VoidCallback? buttonAction;
 
-  HBPromptDialog(
-      {Key? key,
-      required this.title,
-      required this.subtitle,
-      required this.buttonTitle,
-      required this.buttonAction})
-      : super(key: key);
+  const HBPromptDialog({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.buttonTitle,
+    required this.buttonAction,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,23 +26,16 @@ class HBPromptDialog extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(
-            title,
-            style: AppTextStyle.headline3(),
-          ),
-          const SizedBox(
-            height: 8,
-          ),
+          Text(title, style: AppTextStyle.headline3()),
+          const SizedBox(height: 8),
           Align(alignment: Alignment.center, child: Text(subtitle)),
-          const SizedBox(
-            height: 8,
-          ),
+          const SizedBox(height: 8),
           HBPlainTextButtonLarge.createCustomButton(
             title: buttonTitle,
             buttonAction: buttonAction,
             padding: 0,
             color: ThemeConfig.themeColor,
-          )
+          ),
         ],
       ),
     );

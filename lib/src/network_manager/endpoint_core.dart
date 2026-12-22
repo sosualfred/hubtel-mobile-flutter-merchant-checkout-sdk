@@ -1,4 +1,3 @@
-
 import 'api_core.dart';
 
 class ApiEndPoint {
@@ -32,15 +31,11 @@ mixin EndPointCore {
     Map<String, String>? headers,
     // ApiActionFilter? actionFilters,
   }) async {
-    var _headers = {
+    final allHeaders = {
       'Content-Type': 'application/json; charset=UTF-8',
-      'Authorization': 'Basic $apiKey'
+      'Authorization': 'Basic $apiKey',
+      ...?headers,
     };
-
-    //add relative headers
-    if (headers != null) {
-      _headers.addAll(headers);
-    }
 
     var requestBody = body;
     requestBody ??= {};
@@ -57,29 +52,28 @@ mixin EndPointCore {
       path: path,
       requestType: requestType,
       body: requestBody,
-      headers: _headers,
+      headers: allHeaders,
       // actionFilters: actionFilters,
     );
   }
 
+  // void logEvent({
+  //   required AppEvent event,
+  //   dynamic data,
+  //   Serializable? extraData,
+  // }) {
+  //   if (data is Serializable) {
+  //     AnalyticsHelper.logEvent(event: event, data: data, extraData: extraData);
+  //   }
+  // }
 
-// void logEvent({
-//   required AppEvent event,
-//   dynamic data,
-//   Serializable? extraData,
-// }) {
-//   if (data is Serializable) {
-//     AnalyticsHelper.logEvent(event: event, data: data, extraData: extraData);
-//   }
-// }
-
-// Future<String> getAppVersion() async {
-//   String appVersion = "";
-//
-//   await Utils().getVersionNumber().then((completeVersion) {
-//     appVersion = completeVersion[0];
-//   });
-//
-//   return appVersion;
-// }
+  // Future<String> getAppVersion() async {
+  //   String appVersion = "";
+  //
+  //   await Utils().getVersionNumber().then((completeVersion) {
+  //     appVersion = completeVersion[0];
+  //   });
+  //
+  //   return appVersion;
+  // }
 }

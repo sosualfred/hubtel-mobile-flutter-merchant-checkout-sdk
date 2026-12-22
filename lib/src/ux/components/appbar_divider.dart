@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppBarDivider extends Divider implements PreferredSize {
+  const AppBarDivider({super.key});
+
   @override
   // TODO: implement child
   Widget get child => throw UnimplementedError();

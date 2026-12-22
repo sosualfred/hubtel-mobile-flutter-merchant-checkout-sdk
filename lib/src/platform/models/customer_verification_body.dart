@@ -1,4 +1,3 @@
-
 class CustomerVerificationBody {
   String? customerMobileNumber;
   String? verifyIdType;

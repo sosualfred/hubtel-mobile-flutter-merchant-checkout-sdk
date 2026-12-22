@@ -30,7 +30,8 @@ class Wallet implements Serializable {
     if (provider?.toLowerCase().contains('vodafone') == true) {
       return 'Telecel Cash';
     }
-    if (provider?.toLowerCase().contains('tigo') == true || provider?.toLowerCase().contains('airtel') == true) {
+    if (provider?.toLowerCase().contains('tigo') == true ||
+        provider?.toLowerCase().contains('airtel') == true) {
       return 'AT Money';
     }
     return '$provider';

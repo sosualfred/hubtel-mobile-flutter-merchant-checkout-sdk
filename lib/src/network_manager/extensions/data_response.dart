@@ -1,13 +1,10 @@
-
-
 import '../network_manager.dart';
 
-typedef ResultWrapper<T extends Serializable>
-= BaseApiResponse<DataResponse<T>>;
+typedef ResultWrapper<T extends Serializable> =
+    BaseApiResponse<DataResponse<T>>;
 
-typedef ListResultWrapper<T extends Serializable>
-= BaseApiResponse<DataResponseList<T>>;
-
+typedef ListResultWrapper<T extends Serializable> =
+    BaseApiResponse<DataResponseList<T>>;
 
 class BaseApiResponse<T extends Serializable> implements Serializable {
   T? response;
@@ -38,15 +35,15 @@ class DataResponse<T extends Serializable> implements Serializable {
   });
 
   factory DataResponse.fromJson(
-      Map<String, dynamic>? json,
-      Function(Map<String, dynamic>?) create,
-      ) {
+    Map<String, dynamic>? json,
+    Function(Map<String, dynamic>?) create,
+  ) {
     return DataResponse(
       data: create(json?['data']),
       developerMessage: json?['developer_message'],
       error: json?['error'] ?? false,
       message: json?['message'],
-      status:  json?['code'] ?? 0,
+      status: json?['code'] ?? 0,
     );
   }
 
@@ -62,13 +59,12 @@ class DataResponse<T extends Serializable> implements Serializable {
   }
 }
 
-
 class DataResponseList<T> implements Serializable {
   List<T>? data;
   String? developerMessage;
   bool error;
   String? message;
- int? code;
+  int? code;
 
   DataResponseList({
     this.data,
@@ -79,15 +75,11 @@ class DataResponseList<T> implements Serializable {
   });
 
   factory DataResponseList.fromJson(
-      Map<String, dynamic>? json,
-      Function(Map<String, dynamic>?) create,
-      ) {
+    Map<String, dynamic>? json,
+    Function(Map<String, dynamic>?) create,
+  ) {
     return DataResponseList(
-      data: List<T>.from(
-        (json?['data'] ?? []).map(
-              (x) => create(x),
-        ),
-      ),
+      data: List<T>.from((json?['data'] ?? []).map((x) => create(x))),
       developerMessage: json?['developer_message'],
       error: json?['error'] ?? false,
       message: json?['message'],

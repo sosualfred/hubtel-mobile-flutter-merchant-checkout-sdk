@@ -1,10 +1,10 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 
 import 'core_ui.dart';
 
 class AppRichText extends StatelessWidget {
   const AppRichText({
-    Key? key,
+    super.key,
     required this.text,
     this.otherTexts,
     this.height,
@@ -15,7 +15,7 @@ class AppRichText extends StatelessWidget {
     this.fontSize,
     this.textAlign = TextAlign.start,
     this.textScaleFactor,
-  }) : super(key: key);
+  });
 
   final String text;
   final double? height;
@@ -34,7 +34,6 @@ class AppRichText extends StatelessWidget {
       maxLines: maxLines,
       overflow: textOverflow,
       textAlign: textAlign,
-      textScaleFactor: textScaleFactor ?? 1.0,
       text: TextSpan(
         text: text,
         style: AppTextStyle.body1().copyWith(
@@ -46,6 +45,7 @@ class AppRichText extends StatelessWidget {
         ),
         children: otherTexts,
       ),
+      textScaler: TextScaler.linear(textScaleFactor ?? 1.0),
     );
   }
 }

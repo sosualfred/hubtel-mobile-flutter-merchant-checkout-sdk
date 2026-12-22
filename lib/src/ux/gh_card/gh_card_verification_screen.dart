@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '/src/core_ui/core_ui.dart';
 import '/src/platform/models/models.dart';
 
@@ -41,7 +41,7 @@ class GhanaCardVerificationScreen extends StatelessWidget {
     );
   }
 
-  _handleSubmitButton(BuildContext context){
+  void _handleSubmitButton(BuildContext context) {
     Navigator.pop(context, true);
   }
 }

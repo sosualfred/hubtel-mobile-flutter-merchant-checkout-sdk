@@ -18,7 +18,7 @@ class Setup3dsResponse implements Serializable {
     this.deviceDataCollectionUrl,
     this.clientReference,
     this.transactionId,
-    this.html
+    this.html,
   });
 
   @override
@@ -43,7 +43,7 @@ class Setup3dsResponse implements Serializable {
       deviceDataCollectionUrl: json?['deviceDataCollectionUrl'],
       clientReference: json?['clientReference'],
       transactionId: json?['transactionId'],
-      html: json?['html']
+      html: json?['html'],
     );
   }
 }

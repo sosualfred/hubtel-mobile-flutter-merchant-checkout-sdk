@@ -1,6 +1,4 @@
-import 'dart:ui';
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Dimens {
   Dimens._();
@@ -188,8 +186,6 @@ class Dimens {
   static const xlgImageSize = 100.0;
 
   static const BorderRadiusGeometry borderRadius12 = BorderRadius.all(
-    Radius.circular(
-      12.0,
-    ),
+    Radius.circular(12.0),
   );
 }

@@ -74,16 +74,21 @@ abstract class BasePrefManager {
       try {
         return jsonDecode(serializedObject);
       } catch (e) {
-        log('Error decoding object: $e',
-            error: e, name: '$runtimeType', stackTrace: StackTrace.current);
+        log(
+          'Error decoding object: $e',
+          error: e,
+          name: '$runtimeType',
+          stackTrace: StackTrace.current,
+        );
       }
     }
     return null;
   }
 
   void saveToSharedPrefObjectList(String key, List<Serializable>? objects) {
-    final serializedObject =
-        (objects ?? []).map((e) => jsonEncode(e.toMap())).toList();
+    final serializedObject = (objects ?? [])
+        .map((e) => jsonEncode(e.toMap()))
+        .toList();
     saveToSharedPrefStringList(key: key, value: serializedObject);
   }
 
@@ -93,8 +98,12 @@ abstract class BasePrefManager {
       try {
         return serializedObjects.map((e) => jsonDecode(e)).toList();
       } catch (e) {
-        log('Error decoding object: $e',
-            error: e, name: '$runtimeType', stackTrace: StackTrace.current);
+        log(
+          'Error decoding object: $e',
+          error: e,
+          name: '$runtimeType',
+          stackTrace: StackTrace.current,
+        );
       }
     }
     return null;

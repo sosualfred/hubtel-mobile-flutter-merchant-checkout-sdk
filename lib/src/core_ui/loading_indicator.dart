@@ -1,16 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core_ui.dart';
 
-class LoadingIndicator extends StatelessWidget {
+class CheckoutLoadingIndicator extends StatelessWidget {
   final Color? loaderColor;
   final double strokeWidth;
 
-  const LoadingIndicator({
-    Key? key,
+  const CheckoutLoadingIndicator({
+    super.key,
     this.loaderColor,
     this.strokeWidth = 4.0,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,10 +26,10 @@ class PageLoadingIndicator extends StatelessWidget {
   final double strokeWidth;
 
   const PageLoadingIndicator({
-    Key? key,
+    super.key,
     this.loaderColor,
     this.strokeWidth = 4.0,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

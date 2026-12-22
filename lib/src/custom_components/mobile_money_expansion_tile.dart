@@ -1,9 +1,6 @@
-import 'dart:developer';
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/utils/custom_expansion_widget.dart'
-    as customExpansion;
-import 'package:flutter/scheduler.dart';
+    as custom_expansion;
 import 'package:hubtel_merchant_checkout_sdk/src/ux/view_model/checkout_view_model.dart';
 
 import '../core_ui/core_ui.dart';
@@ -16,20 +13,21 @@ import 'mobile_money_tile_field.dart';
 class MobileMoneyExpansionTile extends StatefulWidget {
   static bool fetchFees = true;
 
-  MobileMoneyExpansionTile(
-      {super.key,
-      required this.wallets,
-      required this.providers,
-      required this.mobileNumberController,
-      required this.providerController,
-      required this.onWalletSelected,
-      required this.onProviderSelected,
-      required this.controller,
-      required this.onExpansionChanged,
-      required this.isSelected,
-      required this.selectedProviderMessage,
-      this.walletAdditionComplete,
-      required this.disableUserNumberInputInteraction});
+  const MobileMoneyExpansionTile({
+    super.key,
+    required this.wallets,
+    required this.providers,
+    required this.mobileNumberController,
+    required this.providerController,
+    required this.onWalletSelected,
+    required this.onProviderSelected,
+    required this.controller,
+    required this.onExpansionChanged,
+    required this.isSelected,
+    required this.selectedProviderMessage,
+    this.walletAdditionComplete,
+    required this.disableUserNumberInputInteraction,
+  });
 
   final List<Wallet> wallets;
   final List<MomoProvider> providers;
@@ -37,12 +35,12 @@ class MobileMoneyExpansionTile extends StatefulWidget {
   final TextEditingController providerController;
   final void Function(Wallet) onWalletSelected;
   final void Function(MomoProvider) onProviderSelected;
-  final customExpansion.ExpansionTileController controller;
+  final custom_expansion.ExpansionTileController controller;
   final void Function(bool)? onExpansionChanged;
   final bool isSelected;
   final Widget selectedProviderMessage;
-  VoidCallback? walletAdditionComplete;
-  bool disableUserNumberInputInteraction;
+  final VoidCallback? walletAdditionComplete;
+  final bool disableUserNumberInputInteraction;
 
   @override
   State<MobileMoneyExpansionTile> createState() =>
@@ -59,18 +57,15 @@ class _MobileMoneyExpansionTileState extends State<MobileMoneyExpansionTile> {
         if (widget.isSelected) const SizedBox(height: Dimens.paddingDefault),
 
         //
-        customExpansion.ExpansionTile(
+        custom_expansion.ExpansionTile(
           // tilePadding: EdgeInsets.symmetric(vertical: -10, horizontal: 16)
           controller: widget.controller,
           headerBackgroundColor: widget.isSelected
               // ? HubtelColors.teal.shade100
-              ? ThemeConfig.themeColor.withOpacity(0.3)
+              ? ThemeConfig.themeColor.withValues(alpha: 0.3)
               : Colors.transparent,
           onExpansionChanged: widget.onExpansionChanged,
-          title: Text(
-            CheckoutStrings.mobileMoney,
-            style: AppTextStyle.body2(),
-          ),
+          title: Text(CheckoutStrings.mobileMoney, style: AppTextStyle.body2()),
           expandedAlignment: Alignment.topLeft,
           childrenPadding: const EdgeInsets.symmetric(
             horizontal: Dimens.paddingDefault,
@@ -80,8 +75,10 @@ class _MobileMoneyExpansionTileState extends State<MobileMoneyExpansionTile> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Visibility(
-                visible: CheckoutViewModel.channelFetch?.channels
-                        ?.contains("mtn-gh") ??
+                visible:
+                    CheckoutViewModel.channelFetch?.channels?.contains(
+                      "mtn-gh",
+                    ) ??
                     false,
                 child: AppImageWidget.local(
                   image: const AssetImage(CheckoutDrawables.mtnMomoLogo),
@@ -93,11 +90,13 @@ class _MobileMoneyExpansionTileState extends State<MobileMoneyExpansionTile> {
               ),
               const SizedBox(width: Dimens.paddingDefaultSmall),
               Visibility(
-                visible: CheckoutViewModel.channelFetch?.channels
-                        ?.contains("vodafone-gh") ??
+                visible:
+                    CheckoutViewModel.channelFetch?.channels?.contains(
+                      "vodafone-gh",
+                    ) ??
                     false,
                 child: AppImageWidget.local(
-                  image:  const AssetImage(CheckoutDrawables.telecelImage),
+                  image: const AssetImage(CheckoutDrawables.telecelImage),
                   width: Dimens.iconSmall,
                   height: Dimens.iconSmall,
                   boxFit: BoxFit.contain,
@@ -106,8 +105,10 @@ class _MobileMoneyExpansionTileState extends State<MobileMoneyExpansionTile> {
               ),
               const SizedBox(width: Dimens.paddingDefaultSmall),
               Visibility(
-                visible: CheckoutViewModel.channelFetch?.channels
-                        ?.contains("tigo-gh") ??
+                visible:
+                    CheckoutViewModel.channelFetch?.channels?.contains(
+                      "tigo-gh",
+                    ) ??
                     false,
                 child: AppImageWidget.local(
                   image: const AssetImage(CheckoutDrawables.airtelTigoLogo),
@@ -119,9 +120,7 @@ class _MobileMoneyExpansionTileState extends State<MobileMoneyExpansionTile> {
               ),
             ],
           ),
-          leading: CustomRadioIndicator(
-            isSelected: widget.isSelected,
-          ),
+          leading: CustomRadioIndicator(isSelected: widget.isSelected),
           leadingWidth: Dimens.iconMedium,
           titleAlignment: ListTileTitleAlignment.center,
           children: [

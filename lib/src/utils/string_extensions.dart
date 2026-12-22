@@ -124,13 +124,15 @@ extension StringExtensions on String {
       return "";
     } else if (cleanSpace) {
       final sentences = split('.');
-      final capitalizedSentences =
-      sentences.map((sentence) => sentence.trim().capitalizeFirstCase());
+      final capitalizedSentences = sentences.map(
+        (sentence) => sentence.trim().capitalizeFirstCase(),
+      );
       return capitalizedSentences.join('. ');
     } else {
       final sentences = split('.');
-      final capitalizedSentences =
-      sentences.map((sentence) => sentence.trim().capitalizeFirstCase());
+      final capitalizedSentences = sentences.map(
+        (sentence) => sentence.trim().capitalizeFirstCase(),
+      );
       return capitalizedSentences.join('. ');
     }
   }

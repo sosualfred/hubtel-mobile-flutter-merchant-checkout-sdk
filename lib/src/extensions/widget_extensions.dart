@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hubtel_merchant_checkout_sdk/hubtel_merchant_checkout_sdk.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/utils/error_container.dart';
 
@@ -6,14 +6,14 @@ import '../core_ui/core_ui.dart';
 import '../resources/resources.dart';
 
 extension WidgetExtension on StatefulWidget {
-  showPromptDialog({
+  void showPromptDialog({
     required BuildContext context,
     required String title,
     required String buttonTitle,
     required String subtitle,
     required VoidCallback buttonAction,
   }) {
-    showDialog(
+    showCheckoutDialog(
       barrierDismissible: false,
       context: context,
       builder: (context) => HBPromptDialog(
@@ -25,29 +25,34 @@ extension WidgetExtension on StatefulWidget {
     );
   }
 
-  Future<dynamic> showCheckoutErrorDialog(
-      {required BuildContext context,
-        required String message,
-        VoidCallback? onOkayTap}) async{
-    return await showDialog(
+  Future<dynamic> showCheckoutErrorDialog({
+    required BuildContext context,
+    required String message,
+    VoidCallback? onOkayTap,
+  }) async {
+    return await showCheckoutDialog(
       context: context,
       builder: (context) => HBRoundedDialog(
         padding: const EdgeInsets.all(0),
         borderRadius: Dimens.defaultBorderRadius,
         widget: SizedBox(
           // width: Dimens.xlgImageSize,
-            child: ErrorContainer(message: message, axisSize: MainAxisSize.min, onOkayTap: onOkayTap,)
+          child: ErrorContainer(
+            message: message,
+            axisSize: MainAxisSize.min,
+            onOkayTap: onOkayTap,
+          ),
         ),
       ),
     );
   }
 
-  showErrorDialog({
+  void showErrorDialog({
     required BuildContext context,
     required String message,
-    VoidCallback? onOkayTap
+    VoidCallback? onOkayTap,
   }) {
-    showDialog(
+    showCheckoutDialog(
       context: context,
       builder: (context) => HBRoundedDialog(
         padding: const EdgeInsets.all(0),
@@ -65,9 +70,7 @@ extension WidgetExtension on StatefulWidget {
                 padding: const EdgeInsets.symmetric(
                   vertical: Dimens.paddingSmall,
                 ),
-                margin: const EdgeInsets.only(
-                  top: Dimens.paddingDefault,
-                ),
+                margin: const EdgeInsets.only(top: Dimens.paddingDefault),
                 decoration: BoxDecoration(
                   color: HubtelColors.dialogIconColor,
                   borderRadius: BorderRadius.circular(Dimens.fifty),
@@ -79,21 +82,21 @@ extension WidgetExtension on StatefulWidget {
                       child: Container(
                         width: Dimens.paddingMicro,
                         decoration: BoxDecoration(
-                          borderRadius:
-                          BorderRadius.circular(Dimens.lgBorderRadius),
+                          borderRadius: BorderRadius.circular(
+                            Dimens.lgBorderRadius,
+                          ),
                           color: HubtelColors.crimson,
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      height: Dimens.paddingMicro,
-                    ),
+                    const SizedBox(height: Dimens.paddingMicro),
                     Container(
                       height: Dimens.paddingMicro,
                       width: Dimens.paddingMicro,
                       decoration: BoxDecoration(
-                        borderRadius:
-                        BorderRadius.circular(Dimens.paddingMicro / 2),
+                        borderRadius: BorderRadius.circular(
+                          Dimens.paddingMicro / 2,
+                        ),
                         color: HubtelColors.crimson,
                       ),
                     ),
@@ -112,31 +115,35 @@ extension WidgetExtension on StatefulWidget {
               ),
               Align(
                 alignment: Alignment.center,
-                child: Text(
-                  message,
-                  style: AppTextStyle.body2(),
-                ),
+                child: Text(message, style: AppTextStyle.body2()),
               ),
               const Divider(),
               Padding(
-                padding: const EdgeInsets.only(
-                  bottom: Dimens.paddingNano,
-                ),
+                padding: const EdgeInsets.only(bottom: Dimens.paddingNano),
                 child: Align(
                   alignment: Alignment.center,
                   child: InkWell(
-                    onTap: onOkayTap ?? (){
-                      final checkoutPaymentStatus = CheckoutCompletionStatus(status: UnifiedCheckoutPaymentStatus.paymentFailed, transactionId: "");
-                      Navigator.pop(context);
-                      Navigator.pop(context, checkoutPaymentStatus);
-                    },
+                    onTap:
+                        onOkayTap ??
+                        () {
+                          final checkoutPaymentStatus =
+                              CheckoutCompletionStatus(
+                                status:
+                                    UnifiedCheckoutPaymentStatus.paymentFailed,
+                                transactionId: "",
+                              );
+                          Navigator.pop(context);
+                          Navigator.pop(context, checkoutPaymentStatus);
+                        },
                     child: SizedBox(
                       width: Dimens.xlgImageSize,
-                      child: Text(CheckoutStrings.okay.toUpperCase(),
-                          style: AppTextStyle.body2().copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                          textAlign: TextAlign.center),
+                      child: Text(
+                        CheckoutStrings.okay.toUpperCase(),
+                        style: AppTextStyle.body2().copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ),
                 ),
@@ -148,33 +155,38 @@ extension WidgetExtension on StatefulWidget {
     );
   }
 
-  showInfoDialog({
+  void showInfoDialog({
     required BuildContext context,
     required String message,
     Color? textColor,
     VoidCallback? onTap,
   }) {
-    showAppDialog(context, text: message, textColor: textColor, actions: [
-      TextButton(
-        onPressed: onTap ?? () => Navigator.pop(context),
-        child: Text(
-          "okay".toUpperCase(),
-          style: AppTextStyle.body2().copyWith(fontWeight: FontWeight.bold),
+    showAppDialog(
+      context,
+      text: message,
+      textColor: textColor,
+      actions: [
+        TextButton(
+          onPressed: onTap ?? () => Navigator.pop(context),
+          child: Text(
+            "okay".toUpperCase(),
+            style: AppTextStyle.body2().copyWith(fontWeight: FontWeight.bold),
+          ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 }
 
 extension HelperWigetExtension on StatelessWidget {
-  showPromptDialog({
+  void showPromptDialog({
     required BuildContext context,
     required String title,
     required String buttonTitle,
     required String subtitle,
     required VoidCallback buttonAction,
   }) {
-    showDialog(
+    showCheckoutDialog(
       context: context,
       builder: (context) => HBPromptDialog(
         title: title,
@@ -185,12 +197,11 @@ extension HelperWigetExtension on StatelessWidget {
     );
   }
 
-
-  showErrorDialog({
+  void showErrorDialog({
     required BuildContext context,
     required String message,
   }) {
-    showDialog(
+    showCheckoutDialog(
       context: context,
       builder: (context) => HBRoundedDialog(
         padding: const EdgeInsets.all(Dimens.paddingDefault),
@@ -202,13 +213,8 @@ extension HelperWigetExtension on StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                'Error',
-                style: AppTextStyle.headline3(),
-              ),
-              const SizedBox(
-                height: Dimens.paddingNano,
-              ),
+              Text('Error', style: AppTextStyle.headline3()),
+              const SizedBox(height: Dimens.paddingNano),
               Align(
                 alignment: Alignment.center,
                 child: Text(
@@ -218,9 +224,7 @@ extension HelperWigetExtension on StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(
-                height: Dimens.paddingNano,
-              ),
+              const SizedBox(height: Dimens.paddingNano),
               Align(
                 alignment: Alignment.bottomRight,
                 child: InkWell(
@@ -241,9 +245,13 @@ extension HelperWigetExtension on StatelessWidget {
   }
 }
 
-Future showAppDialog(BuildContext context,
-    {required String text, List<Widget>? actions, Color? textColor}) {
-  return showDialog(
+Future showAppDialog(
+  BuildContext context, {
+  required String text,
+  List<Widget>? actions,
+  Color? textColor,
+}) {
+  return showCheckoutDialog(
     context: context,
     barrierDismissible: false,
     builder: (context) => AlertDialog(
@@ -254,12 +262,7 @@ Future showAppDialog(BuildContext context,
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           const SizedBox(height: 15),
-          Text(
-            text,
-            style: AppTextStyle.body1().copyWith(
-              color: textColor,
-            ),
-          ),
+          Text(text, style: AppTextStyle.body1().copyWith(color: textColor)),
         ],
       ),
       actions: actions,
@@ -267,7 +270,10 @@ Future showAppDialog(BuildContext context,
   );
 }
 
-Widget getErrorDialog({required String message, required BuildContext context}){
+Widget getErrorDialog({
+  required String message,
+  required BuildContext context,
+}) {
   return HBRoundedDialog(
     padding: const EdgeInsets.all(0),
     borderRadius: Dimens.defaultBorderRadius,
@@ -281,12 +287,8 @@ Widget getErrorDialog({required String message, required BuildContext context}){
           Container(
             height: Dimens.fifty,
             width: Dimens.fifty,
-            padding: const EdgeInsets.symmetric(
-              vertical: Dimens.paddingSmall,
-            ),
-            margin: const EdgeInsets.only(
-              top: Dimens.paddingDefault,
-            ),
+            padding: const EdgeInsets.symmetric(vertical: Dimens.paddingSmall),
+            margin: const EdgeInsets.only(top: Dimens.paddingDefault),
             decoration: BoxDecoration(
               color: HubtelColors.dialogIconColor,
               borderRadius: BorderRadius.circular(Dimens.fifty),
@@ -298,21 +300,21 @@ Widget getErrorDialog({required String message, required BuildContext context}){
                   child: Container(
                     width: Dimens.paddingMicro,
                     decoration: BoxDecoration(
-                      borderRadius:
-                      BorderRadius.circular(Dimens.lgBorderRadius),
+                      borderRadius: BorderRadius.circular(
+                        Dimens.lgBorderRadius,
+                      ),
                       color: HubtelColors.crimson,
                     ),
                   ),
                 ),
-                const SizedBox(
-                  height: Dimens.paddingMicro,
-                ),
+                const SizedBox(height: Dimens.paddingMicro),
                 Container(
                   height: Dimens.paddingMicro,
                   width: Dimens.paddingMicro,
                   decoration: BoxDecoration(
-                    borderRadius:
-                    BorderRadius.circular(Dimens.paddingMicro / 2),
+                    borderRadius: BorderRadius.circular(
+                      Dimens.paddingMicro / 2,
+                    ),
                     color: HubtelColors.crimson,
                   ),
                 ),
@@ -320,9 +322,7 @@ Widget getErrorDialog({required String message, required BuildContext context}){
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              vertical: Dimens.paddingNano,
-            ),
+            padding: const EdgeInsets.symmetric(vertical: Dimens.paddingNano),
             child: Text(
               CheckoutStrings.errorText,
               style: AppTextStyle.headline4(),
@@ -338,20 +338,20 @@ Widget getErrorDialog({required String message, required BuildContext context}){
           ),
           const Divider(),
           Padding(
-            padding: const EdgeInsets.only(
-              bottom: Dimens.paddingNano,
-            ),
+            padding: const EdgeInsets.only(bottom: Dimens.paddingNano),
             child: Align(
               alignment: Alignment.center,
               child: InkWell(
                 onTap: () => Navigator.pop(context),
                 child: SizedBox(
                   width: Dimens.xlgImageSize,
-                  child: Text(CheckoutStrings.okay.toUpperCase(),
-                      style: AppTextStyle.body2().copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                      textAlign: TextAlign.center),
+                  child: Text(
+                    CheckoutStrings.okay.toUpperCase(),
+                    style: AppTextStyle.body2().copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
             ),

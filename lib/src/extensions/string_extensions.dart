@@ -1,12 +1,9 @@
-
-
-
-extension StringExtension on String{
-  String generateFormattedPhoneNumber(){
-  if (startsWith("0")){
-  return "233${substring(1)}";
-  }
-  return this;
+extension StringExtension on String {
+  String generateFormattedPhoneNumber() {
+    if (startsWith("0")) {
+      return "233${substring(1)}";
+    }
+    return this;
   }
 }
 
@@ -27,11 +24,11 @@ extension CardFormattingHelper on String {
     return substring(start, end);
   }
 
-  String getExpiryMonth(){
+  String getExpiryMonth() {
     return split("/").first;
   }
 
-  String getExpiryYear(){
+  String getExpiryYear() {
     return split("/").last;
   }
 
@@ -46,6 +43,4 @@ extension CardFormattingHelper on String {
 
     return (expiryMonth, expiryYear);
   }
-
-
 }

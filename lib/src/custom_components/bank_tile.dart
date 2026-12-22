@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_remix/flutter_remix.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core_ui/core_ui.dart';
 import '../platform/models/models.dart';
@@ -40,8 +39,8 @@ class _BankTileDropdownState extends State<BankTileDropdown> {
             padding: const EdgeInsets.only(right: Dimens.paddingDefaultSmall),
             child: Icon(
               expandOptions == true
-                  ? FlutterRemix.arrow_up_s_line
-                  : FlutterRemix.arrow_down_s_line,
+                  ? Icons.keyboard_arrow_up
+                  : Icons.keyboard_arrow_down,
               color: HubtelColors.neutral.shade900,
             ),
           ),
@@ -63,70 +62,72 @@ class _BankTileDropdownState extends State<BankTileDropdown> {
           child: Card(
             elevation: 7,
             shadowColor: HubtelColors.neutral.shade300,
-            margin: onlySidePad(
-              top: Dimens.paddingMicro,
-            ),
+            margin: onlySidePad(top: Dimens.paddingMicro),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(
-                Dimens.defaultBorderRadius,
-              ),
+              borderRadius: BorderRadius.circular(Dimens.defaultBorderRadius),
             ),
             child: Container(
               width: double.maxFinite,
               padding: const EdgeInsets.symmetric(
-                  // horizontal: AppDimens.paddingDefault,
-                  // vertical: AppDimens.paddingDefault,
-                  ),
+                // horizontal: AppDimens.paddingDefault,
+                // vertical: AppDimens.paddingDefault,
+              ),
               child: Column(
                 children:
                     widget.cards != null || (widget.cards ?? []).isNotEmpty
-                        ? [
-                            ...(widget.cards ?? []).map((e) {
-                              return ListTile(
-                                onTap: () {
-                                  setState(() {
-                                    widget.fieldController.text =
-                                        BankCardHelper.formatCardNumber(
-                                            e.cardNumber ?? "");
-                                  });
-                                  expandOptions = false;
-                                  widget.onCardSelected(e);
-                                },
-                                title: Text(BankCardHelper.formatCardNumber(
-                                    e.cardNumber ?? ""), style: AppTextStyle.body2(),),
-                                subtitle: AppRichText(
-                                  text: BankCardHelper.getCardType(
-                                      e.cardNumber ?? ""),
-                                  fontSize: Dimens.caption,
-                                  color: Colors.black,
-                                ),
-                              );
-                            }),
-                          ]
-                        : [
-                            ListTile(
-                              onTap: () {
-                                setState(() {
-                                  expandOptions = false;
-                                });
-                                // Navigation.openAddMomoWalletPage(
-                                //   context: context,
-                                // );
-                              },
-                              title: const Text(
-                                CheckoutStrings.youHaveNoSavedCards,
-                                style: TextStyle(
-                                  color: HubtelColors.teal, // TODO: check color
-                                  fontSize: Dimens.caption,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                    ? [
+                        ...(widget.cards ?? []).map((e) {
+                          return ListTile(
+                            onTap: () {
+                              setState(() {
+                                widget.fieldController.text =
+                                    BankCardHelper.formatCardNumber(
+                                      e.cardNumber ?? "",
+                                    );
+                              });
+                              expandOptions = false;
+                              widget.onCardSelected(e);
+                            },
+                            title: Text(
+                              BankCardHelper.formatCardNumber(
+                                e.cardNumber ?? "",
                               ),
-                            )
-                          ],
+                              style: AppTextStyle.body2(),
+                            ),
+                            subtitle: AppRichText(
+                              text: BankCardHelper.getCardType(
+                                e.cardNumber ?? "",
+                              ),
+                              fontSize: Dimens.caption,
+                              color: Colors.black,
+                            ),
+                          );
+                        }),
+                      ]
+                    : [
+                        ListTile(
+                          onTap: () {
+                            setState(() {
+                              expandOptions = false;
+                            });
+                            // Navigation.openAddMomoWalletPage(
+                            //   context: context,
+                            // );
+                          },
+                          title: const Text(
+                            CheckoutStrings.youHaveNoSavedCards,
+                            style: TextStyle(
+                              color: HubtelColors.teal, // TODO: check color
+                              fontSize: Dimens.caption,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
               ),
             ),
           ),
-        )
+        ),
       ],
     );
   }

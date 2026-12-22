@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '/src/core_ui/core_ui.dart';
 import '/src/platform/models/models.dart';
 
@@ -15,8 +15,9 @@ class GhanaCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
-          color: CheckoutColors.ghanaCardColor,
-          borderRadius: Dimens.borderRadius12),
+        color: CheckoutColors.ghanaCardColor,
+        borderRadius: Dimens.borderRadius12,
+      ),
       child: Stack(
         children: [
           Positioned(
@@ -31,23 +32,27 @@ class GhanaCard extends StatelessWidget {
               children: [
                 Text(
                   CheckoutStrings.ghanaCardHeading,
-                  style: AppTextStyle.body2()
-                      .copyWith(fontWeight: FontWeight.w800),
+                  style: AppTextStyle.body2().copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
                 const Padding(
-                    padding: EdgeInsets.only(bottom: Dimens.paddingDefault)),
+                  padding: EdgeInsets.only(bottom: Dimens.paddingDefault),
+                ),
                 InfoCard(
                   label: CheckoutStrings.fullName,
                   value: verificationResponse?.fullName ?? '',
                 ),
                 const Padding(
-                    padding: EdgeInsets.only(bottom: Dimens.paddingDefault)),
+                  padding: EdgeInsets.only(bottom: Dimens.paddingDefault),
+                ),
                 InfoCard(
                   label: CheckoutStrings.personalId,
                   value: verificationResponse?.nationalID ?? '',
                 ),
                 const Padding(
-                    padding: EdgeInsets.only(bottom: Dimens.paddingDefault)),
+                  padding: EdgeInsets.only(bottom: Dimens.paddingDefault),
+                ),
                 Row(
                   children: [
                     InfoCard(
@@ -61,7 +66,7 @@ class GhanaCard extends StatelessWidget {
                     ),
                     const Spacer(flex: 1),
                   ],
-                )
+                ),
               ],
             ),
           ),

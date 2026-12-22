@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/custom_components/custom_components.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/utils/utils.dart';
 
@@ -12,18 +12,16 @@ class PaymentInfoCard extends StatelessWidget {
   final double? checkoutFees;
   final double? totalAmountPayable;
 
-  PaymentInfoCard(
-      {Key? key,
-      required this.checkoutPurchase,
-      required this.businessInfo,
-      this.checkoutFees,
-      this.totalAmountPayable})
-      : super(key: key);
+  const PaymentInfoCard({
+    super.key,
+    required this.checkoutPurchase,
+    required this.businessInfo,
+    this.checkoutFees,
+    this.totalAmountPayable,
+  });
 
   // final CheckoutPurchase checkoutPurchase;
   // final List<CheckoutFee> checkoutFees;
-
-  var state = PaymentInfoCardState();
 
   @override
   Widget build(BuildContext context) {
@@ -40,10 +38,7 @@ class PaymentInfoCard extends StatelessWidget {
           RotatedBox(
             quarterTurns: 2,
             child: ClipPath(
-              clipper: ZigzagClipper(
-                lineCount: 34,
-                lineHeight: 5,
-              ),
+              clipper: ZigzagClipper(lineCount: 34, lineHeight: 5),
               child: Container(
                 height: 30,
                 width: double.maxFinite,
@@ -51,9 +46,7 @@ class PaymentInfoCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: HubtelColors.neutral.shade100,
                   border: Border.symmetric(
-                    vertical: BorderSide(
-                      color: HubtelColors.neutral.shade400,
-                    ),
+                    vertical: BorderSide(color: HubtelColors.neutral.shade400),
                   ),
                 ),
               ),
@@ -76,9 +69,7 @@ class PaymentInfoCard extends StatelessWidget {
             child: Column(
               children: [
                 //
-                const SizedBox(
-                  height: Dimens.paddingNano,
-                ),
+                const SizedBox(height: Dimens.paddingNano),
 
                 Row(
                   // business info
@@ -88,17 +79,11 @@ class PaymentInfoCard extends StatelessWidget {
                     AppImageWidget(
                       //logo
                       imageUrl: businessInfo.businessImageUrl,
-                      errorImage: AssetImage(businessInfo.businessImageUrl),
-                      placeHolder: AssetImage(
-                        businessInfo.businessImageUrl,
-                      ),
                       borderRadius: Dimens.normalCircleAvatarRadius,
                       height: 48,
                       width: 48,
                     ),
-                    const SizedBox(
-                      width: Dimens.normalSpacing,
-                    ),
+                    const SizedBox(width: Dimens.normalSpacing),
                     Flexible(
                       child: Column(
                         //name
@@ -113,9 +98,7 @@ class PaymentInfoCard extends StatelessWidget {
                             maxLines: 1,
                           ),
                           //
-                          const SizedBox(
-                            height: Dimens.paddingMicro,
-                          ),
+                          const SizedBox(height: Dimens.paddingMicro),
                         ],
                       ),
                     ),
@@ -123,9 +106,7 @@ class PaymentInfoCard extends StatelessWidget {
                 ),
 
                 //
-                const SizedBox(
-                  height: Dimens.paddingNano,
-                ),
+                const SizedBox(height: Dimens.paddingNano),
 
                 //
                 Divider(
@@ -135,64 +116,33 @@ class PaymentInfoCard extends StatelessWidget {
                 ),
 
                 //
-                const SizedBox(
-                  height: Dimens.paddingDefault,
-                ),
+                const SizedBox(height: Dimens.paddingDefault),
 
                 PaymentCardHorizontalInfo(
                   detail: CheckoutStrings.amount,
                   value: checkoutPurchase.amount,
                 ),
 
-                const SizedBox(
-                  height: Dimens.paddingNano,
-                ),
+                const SizedBox(height: Dimens.paddingNano),
 
-                ValueListenableBuilder(
-                  valueListenable: state.isLessDetails,
-                  builder: (ctx, boolean, child) {
-
-                      return PaymentCardHorizontalInfo(
-                        detail: CheckoutStrings.fees,
-                        value: checkoutFees,
-                      );
-
-                  },
+                PaymentCardHorizontalInfo(
+                  detail: CheckoutStrings.fees,
+                  value: checkoutFees,
                 ),
 
                 const SizedBox(height: Dimens.paddingDefault),
-
-                // ValueListenableBuilder(
-                //   valueListenable: state.isLessDetails,
-                //   builder: (ctx, value, child) {
-                //     return CustomButton(
-                //       width: 100.0,
-                //       title: state.isLessDetails.value
-                //           ? 'View Fees'
-                //           : 'Less Details',
-                //       buttonAction: state.toggleIsLess,
-                //       style: HubtelButtonStyle.solid,
-                //       isDisabledBgColor: Colors.transparent,
-                //       isEnabledBgColor: Colors.transparent,
-                //       enabledTitleColor: ThemeConfig.themeColor,
-                //     );
-                //   },
-                // )
               ],
             ),
           ),
 
           ClipPath(
-            clipper: ZigzagClipper(
-              lineCount: 34,
-              lineHeight: 10,
-            ),
+            clipper: ZigzagClipper(lineCount: 34, lineHeight: 10),
             child: Container(
               width: double.maxFinite,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 // color: HubtelColors.yellow.shade200,
-                color: ThemeConfig.themeColor.withOpacity(0.3),
+                color: ThemeConfig.themeColor.withValues(alpha: 0.3),
                 border: Border(
                   left: BorderSide(color: HubtelColors.neutral.shade400),
                   right: BorderSide(color: HubtelColors.neutral.shade400),
@@ -207,8 +157,8 @@ class PaymentInfoCard extends StatelessWidget {
                   Text(
                     CheckoutStrings.youWillBeCharged,
                     style: AppTextStyle.caption().copyWith(
-                        // color: Theme.of(context).primaryColor.withOpacity(1),
-                        ),
+                      // color: Theme.of(context).primaryColor.withValues(alpha: 1),
+                    ),
                   ),
 
                   const SizedBox(height: Dimens.paddingNano),
@@ -229,15 +179,5 @@ class PaymentInfoCard extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-class PaymentInfoCardState {
-  final ValueNotifier<bool> _isLess = ValueNotifier(true);
-
-  ValueNotifier<bool> get isLessDetails => _isLess;
-
-  void toggleIsLess() {
-    _isLess.value = !_isLess.value;
   }
 }

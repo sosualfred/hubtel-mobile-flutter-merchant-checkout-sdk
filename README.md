@@ -3,47 +3,36 @@
 > [!NOTE]
 > This is a fork from [https://github.com/hubtel/hubtel-mobile-flutter-merchant-checkout-sdk.git](https://github.com/hubtel/hubtel-mobile-flutter-merchant-checkout-sdk.git) to fix build not working on android.
 
-The Hubtel Flutter Checkout Package is a convenient and easy-to-use library that simplifies the process of implementing
-a checkout flow in your Flutter application.
+Ready-made checkout screens for accepting mobile money, bank card, wallet and bank payments through Hubtel in your
+Flutter app.
+
+Requires Flutter 3.44 or later.
 
 ## Installation
 
-Run this command:
-
-With Dart:
-
 ```bash
-$ dart pub add hubtel_merchant_checkout_sdk
+flutter pub add hubtel_merchant_checkout_sdk
 ```
 
-With Flutter:
+### Apps that still use `package:flutter/material.dart`
 
-```bash
-$ flutter pub add hubtel_merchant_checkout_sdk
-```
-
-This will add a line like this to your package's pubspec.yaml (and run an implicit `dart pub get`):
-
-```yaml
-dependencies:
-  hubtel_merchant_checkout_sdk: ^0.0.1
-```
-
-Alternatively, your editor might support `dart pub get` or `flutter pub get`. Check the docs for your editor to learn more.
+From 0.1.0 the SDK is built with [material_ui](https://pub.dev/packages/material_ui), the new home of Flutter's Material
+widgets. It works in apps that have not migrated yet, with nothing to set up. Your app's Material theme does not reach
+the checkout screens until you migrate; use `ThemeConfig` for their color.
 
 ## Getting Started
 
-_Objects needed_
 | Properties | Explanation |
 |--|--|
-|**`HubtelCheckoutConfiguration`**|is an object used for payment processing with Hubtel Checkout service. It enables merchants to set their identification, specify a callback URL for payment notifications, and secure transations with a merchant API key.|
-| **`merchantId`** (required)|given to the merchant to use the sdk. This is one of three parameters to be passed to the `configuration` object.|
-| **`merchantApiKey`** (required)|Base64 encoded string of the customer’s id and password. Also passed to be passed to the `configuration` object.|
-| **`callbackUrl`** (required)| A url provided by the merchant in order to be able to listen for callbacks from the payment api to know the status of payments. Also passed to the `configuration object`.|
+|**`HubtelCheckoutConfiguration`**|is an object used for payment processing with Hubtel Checkout service. It enables merchants to set their identification, specify a callback URL for payment notifications, and secure transactions with a merchant API key.|
+| **`merchantID`** (required)|given to the merchant to use the sdk. This is one of three parameters to be passed to the `configuration` object.|
+| **`merchantApiKey`** (required)|Base64 encoded string of the merchant's API id and key. Also passed to the `configuration` object.|
+| **`callbackUrl`** (required)| A url provided by the merchant in order to be able to listen for callbacks from the payment api to know the status of payments. Also passed to the `configuration` object.|
 |**`PurchaseInfo`**|Information about the purchase to process. Details are given below.|
 | **`amount`** (required) | The price of the item or service the customer is trying to purchase from.|
 | **`customerPhoneNumber`** (required) | A required mobile number of the customer purchasing the item.|
-| **`purchaseDescription`** (required)| An optional description attached to the purchase.|
+| **`purchaseDescription`** (required)| A description attached to the purchase.|
+| **`clientReference`** (required)| Your unique reference for the payment. Use a new one for every checkout.|
 | **`ThemeConfig`**|Lets you pass a `primaryColor` that the checkout adopts.|
 
 ## Integration
@@ -58,18 +47,16 @@ import 'package:hubtel_merchant_checkout_sdk/hubtel_merchant_checkout_sdk.dart';
 3. Create a `HubtelCheckoutConfiguration` object, like so:
 
 ```dart
-
 final hubtelConfig = HubtelCheckoutConfiguration(
-  merchantApiKey: "QTN1akQ1SzpiM2IxMjA1NTEwZmI0NjYzYTdiY2ZmZmUyNmQ1YmIzZA==",
-  merchantID: "1122334",
-  callbackUrl: "www.sdfasd.com",
+  merchantApiKey: 'YOUR_BASE64_API_KEY',
+  merchantID: 'YOUR_MERCHANT_ID',
+  callbackUrl: 'https://example.com/hubtel-callback',
 );
 ```
 
 4. Create a `PurchaseInfo` object, like so:
 
 ```dart
-
 final purchaseInfo = PurchaseInfo(
   amount: 0.1,
   customerPhoneNumber: '0541234567',
@@ -83,14 +70,13 @@ Note that `Uuid().v4()` is agnostic of this package, it's given by the uuid pack
 5. You may optionally create a `ThemeConfig` object like so:
 
 ```dart
-
 final themeConfig = ThemeConfig(primaryColor: Colors.black);
 ```
 
 6. On your pay button, for example, having all necessary configurations set, navigate to the `CheckoutScreen` like so:
 
-```dart@
-final onCheckoutCompleted = Navigator.push(
+```dart
+final result = await Navigator.push(
   context,
   MaterialPageRoute(
     builder: (context) {
@@ -103,8 +89,8 @@ final onCheckoutCompleted = Navigator.push(
   ),
 );
 
-if (onCheckoutCompleted is CheckoutCompletionStatus){
-    //Your activity after checkout Completion.
+if (result is CheckoutCompletionStatus) {
+  // Check result.status. Confirm the payment on your server before delivering.
 }
 ```
 
@@ -112,11 +98,14 @@ if (onCheckoutCompleted is CheckoutCompletionStatus){
 
 The `UnifiedCheckoutPaymentStatus` is an enum displaying the status of payment. It contains the following cases:
 
-- `userCancelledPayment`: When the user closes the checkout page without performing any transaction.
+- `userCancelledPayment`: When the user closes the checkout page without completing a transaction.
 - `paymentFailed`: When the user performs a transaction but payment fails.
-- `paymentSuccessful`: When the user finally pays successfully.
-- `unknown`: When the user cancels transaction after payment attempt without checking status.
+- `paymentSuccess`: When the user finally pays successfully.
+- `unknown`: Not returned at the moment.
 - `pending`: when the user performs a bank pay transaction and receipt is successfully downloaded.
+
+The result is `null` if the user leaves before a status is known, for example by cancelling after a payment attempt. That
+payment can still go through, so check it on your server.
 
 ## Screenshots
 

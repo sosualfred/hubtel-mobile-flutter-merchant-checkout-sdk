@@ -1,9 +1,6 @@
-
 import 'package:flutter/gestures.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:hubtel_merchant_checkout_sdk/src/core_ui/app_page.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/core_ui/core_ui.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/extensions/widget_extensions.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/network_manager/extensions/ui_state.dart';
@@ -16,9 +13,6 @@ import 'package:hubtel_merchant_checkout_sdk/src/ux/components/buttons.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/ux/otp_screen/otp_input.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/ux/otp_screen/validator_mixin.dart';
 import 'package:hubtel_merchant_checkout_sdk/src/ux/view_model/checkout_view_model.dart';
-import 'package:provider/provider.dart';
-
-
 
 class VerifyOTPPageData {
   String phoneNumber, requestId, prefix, clientReference, hubtelPreApprovalId;
@@ -30,44 +24,48 @@ class VerifyOTPPageData {
     required this.prefix,
     required this.amount,
     required this.clientReference,
-    required this.hubtelPreApprovalId
+    required this.hubtelPreApprovalId,
   });
 }
 
 class VerifyOtp extends StatefulWidget {
   final VerifyOTPPageData pageData;
 
-  const VerifyOtp({Key? key, required this.pageData}) : super(key: key);
+  const VerifyOtp({super.key, required this.pageData});
 
   @override
-  _VerifyOtpState createState() => _VerifyOtpState();
+  State<VerifyOtp> createState() => _VerifyOtpState();
 }
 
 class _VerifyOtpState extends State<VerifyOtp> with ValidatorMixin {
-
   late final CheckoutViewModel viewModel = CheckoutViewModel();
 
-  var _otpState = UiResult(
-    state: UiState.idle,
-  );
+  var _otpState = UiResult(state: UiState.idle);
 
   var _otp = "";
   final _idFormKey = GlobalKey<FormState>();
 
   @override
   void initState() {
-
     super.initState();
-
   }
 
   @override
   Widget build(BuildContext context) {
     return AppPage(
       title: "Verify",
-      titleStyle: AppTextStyle.headline2().copyWith(
-        fontSize: Dimens.font18sp,
-      ),
+      titleStyle: AppTextStyle.headline2().copyWith(fontSize: Dimens.font18sp),
+      // Paying again would reuse the client reference, so leave the checkout.
+      onBackPressed: () {
+        Navigator.pop(context);
+        Navigator.pop(
+          context,
+          CheckoutCompletionStatus(
+            status: UnifiedCheckoutPaymentStatus.userCancelledPayment,
+            transactionId: "",
+          ),
+        );
+      },
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -85,7 +83,11 @@ class _VerifyOtpState extends State<VerifyOtp> with ValidatorMixin {
                       children: [
                         const SizedBox(height: Dimens.paddingLarge),
                         Center(
-                          child: AppImageWidget.local(image: AssetImage(CheckoutDrawables.otpPng), width: 58, height: 53,),
+                          child: AppImageWidget.local(
+                            image: AssetImage(CheckoutDrawables.otpPng),
+                            width: 58,
+                            height: 53,
+                          ),
                         ),
                         const SizedBox(height: Dimens.paddingLarge),
                         Center(
@@ -118,12 +120,13 @@ class _VerifyOtpState extends State<VerifyOtp> with ValidatorMixin {
                             child: Center(
                               child: Text(
                                 _otpState.message,
-                                style: AppTextStyle.caption()
-                                    .copyWith(color: HubtelColors.errorColor),
+                                style: AppTextStyle.caption().copyWith(
+                                  color: HubtelColors.errorColor,
+                                ),
                               ),
                             ),
                           ),
-                        )
+                        ),
                       ],
                     ),
                     Container(
@@ -158,9 +161,7 @@ class _VerifyOtpState extends State<VerifyOtp> with ValidatorMixin {
                               ),
                             ],
                           ),
-                          const SizedBox(
-                            height: Dimens.paddingDefault,
-                          ),
+                          const SizedBox(height: Dimens.paddingDefault),
                           Padding(
                             padding: const EdgeInsets.symmetric(
                               horizontal: Dimens.paddingNano,
@@ -173,10 +174,10 @@ class _VerifyOtpState extends State<VerifyOtp> with ValidatorMixin {
                                   width: 23,
                                   height: 23,
                                 ),
-                                _dialCodeText()
+                                _dialCodeText(),
                               ],
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -202,40 +203,25 @@ class _VerifyOtpState extends State<VerifyOtp> with ValidatorMixin {
     final List<TextSpan> textSpans = [
       TextSpan(
         text: "Enter the verification code sent to ",
-        style: AppTextStyle.body1().copyWith(
-          color: Colors.black,
-        ),
+        style: AppTextStyle.body1().copyWith(color: Colors.black),
       ),
-      TextSpan(
-        text: phoneNumber,
-        style: boldStyle,
-      ),
+      TextSpan(text: phoneNumber, style: boldStyle),
       TextSpan(
         text: " starting with ",
-        style: AppTextStyle.body1().copyWith(
-          color: Colors.black,
-        ),
+        style: AppTextStyle.body1().copyWith(color: Colors.black),
       ),
-      TextSpan(
-        text: requestCode,
-        style: boldStyle,
-      ),
+      TextSpan(text: requestCode, style: boldStyle),
     ];
 
     return RichText(
       textAlign: TextAlign.center,
-      text: TextSpan(
-        children: textSpans,
-      ),
+      text: TextSpan(children: textSpans),
     );
   }
 
   Widget _dialCodeText() {
     final List<TextSpan> textSpans = [
-      TextSpan(
-        text: "Dial",
-        style: AppTextStyle.body2(),
-      ),
+      TextSpan(text: "Dial", style: AppTextStyle.body2()),
       TextSpan(
         text: CheckoutStrings.shortCode,
         style: AppTextStyle.body2().copyWith(
@@ -247,10 +233,7 @@ class _VerifyOtpState extends State<VerifyOtp> with ValidatorMixin {
             Utils.launchDialer(number: CheckoutStrings.shortCode);
           },
       ),
-      TextSpan(
-        text: CheckoutStrings.selectOption,
-        style: AppTextStyle.body2(),
-      ),
+      TextSpan(text: CheckoutStrings.selectOption, style: AppTextStyle.body2()),
       TextSpan(
         text: CheckoutStrings.option_5,
         style: AppTextStyle.body2().copyWith(
@@ -258,17 +241,12 @@ class _VerifyOtpState extends State<VerifyOtp> with ValidatorMixin {
           fontWeight: FontWeight.bold,
         ),
       ),
-      TextSpan(
-        text: CheckoutStrings.seeCode,
-        style: AppTextStyle.body2(),
-      ),
+      TextSpan(text: CheckoutStrings.seeCode, style: AppTextStyle.body2()),
     ];
 
     return RichText(
       textAlign: TextAlign.center,
-      text: TextSpan(
-        children: textSpans,
-      ),
+      text: TextSpan(children: textSpans),
     );
   }
 
@@ -280,23 +258,26 @@ class _VerifyOtpState extends State<VerifyOtp> with ValidatorMixin {
     }
   }
 
-  _onSendOtp() async {
+  Future<void> _onSendOtp() async {
     if (viewModel.verifyOtpAttempts == 3) {
-
       widget.showInfoDialog(
         context: context,
         message:
-        'Looks like you have used up all your attempts to verify your number ${widget.pageData.phoneNumber}',
+            'Looks like you have used up all your attempts to verify your number ${widget.pageData.phoneNumber}',
       );
       return;
     }
 
-    widget.showLoadingDialog(
-      context: context,
-      text: "Verifying Otp",
-    );
+    widget.showLoadingDialog(context: context, text: "Verifying Otp");
 
-    final verifyOtpResponse = await viewModel.verifyOtp(request: OtpBodyRequest(customerMsisdn: widget.pageData.phoneNumber, hubtelPreApprovalId: widget.pageData.hubtelPreApprovalId, clientReferenceId: widget.pageData.clientReference, otpCode: _otp));
+    final verifyOtpResponse = await viewModel.verifyOtp(
+      request: OtpBodyRequest(
+        customerMsisdn: widget.pageData.phoneNumber,
+        hubtelPreApprovalId: widget.pageData.hubtelPreApprovalId,
+        clientReferenceId: widget.pageData.clientReference,
+        otpCode: _otp,
+      ),
+    );
     //
     // await authViewModel.verifyOTP(
     //   otpRequest: OTPVerifyRequest(
@@ -306,7 +287,7 @@ class _VerifyOtpState extends State<VerifyOtp> with ValidatorMixin {
     //   ),
     // );
     //
-    if (!context.mounted) return;
+    if (!mounted) return;
     Navigator.pop(context);
     //
     if (verifyOtpResponse.state == UiState.error) {
@@ -325,16 +306,29 @@ class _VerifyOtpState extends State<VerifyOtp> with ValidatorMixin {
     }
   }
 
-   onSubmitOtp({required String otpString}) async{
-    widget.showLoadingDialog(context: context, text: CheckoutStrings.pleaseWait);
-    final submitOtpBody = VerifyOtpBody(requestId: widget.pageData.requestId, msisdn: widget.pageData.phoneNumber, otpCode: '${widget.pageData.prefix}-$otpString');
+  Future<void> onSubmitOtp({required String otpString}) async {
+    widget.showLoadingDialog(
+      context: context,
+      text: CheckoutStrings.pleaseWait,
+    );
+    final submitOtpBody = VerifyOtpBody(
+      requestId: widget.pageData.requestId,
+      msisdn: widget.pageData.phoneNumber,
+      otpCode: '${widget.pageData.prefix}-$otpString',
+    );
     final response = await viewModel.verifyMomoOtp(requestBody: submitOtpBody);
     if (!mounted) return;
     Navigator.pop(context);
-    if (response.state == UiState.success){
+    if (response.state == UiState.success) {
       Navigator.pop(context, true);
-    }else{
-      widget.showErrorDialog(context: context, message: 'OTP verification failed. Try again', onOkayTap: (){Navigator.pop(context);});
+    } else {
+      widget.showErrorDialog(
+        context: context,
+        message: 'OTP verification failed. Try again',
+        onOkayTap: () {
+          Navigator.pop(context);
+        },
+      );
     }
-}
+  }
 }

@@ -1,5 +1,4 @@
-import 'package:animated_toggle_switch/animated_toggle_switch.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../core_ui/core_ui.dart';
@@ -42,15 +41,10 @@ class _NewBankCardFormState extends State<NewBankCardForm> {
   final FocusNode expiryFocusNode = FocusNode();
 
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   void dispose() {
-    [cardNumberFocusNode, cvvFocusNode, expiryFocusNode].forEach((el){
-      el.dispose();
-    });
+    cardNumberFocusNode.dispose();
+    cvvFocusNode.dispose();
+    expiryFocusNode.dispose();
     super.dispose();
   }
 
@@ -74,7 +68,7 @@ class _NewBankCardFormState extends State<NewBankCardForm> {
                 cardNumber = val;
               });
               widget.onNewCardNumberChanged?.call(val);
-              if (val.trim().length == 22){
+              if (val.trim().length == 22) {
                 FocusScope.of(context).requestFocus(expiryFocusNode);
               }
             },
@@ -100,17 +94,17 @@ class _NewBankCardFormState extends State<NewBankCardForm> {
                     ),
                   )
                 : (cardNumber.startsWith("5") && cardNumber.length >= 3)
-                    ? CContainer(
-                        padding: onlySidePad(right: Dimens.paddingDefault),
-                        child: AppImageWidget.local(
-                          image: const AssetImage(CheckoutDrawables.masterCard),
-                          width: Dimens.iconMedium,
-                          height: Dimens.iconSmall,
-                          boxFit: BoxFit.contain,
-                          borderRadius: 0,
-                        ),
-                      )
-                    : SizedBox.shrink(),
+                ? CContainer(
+                    padding: onlySidePad(right: Dimens.paddingDefault),
+                    child: AppImageWidget.local(
+                      image: const AssetImage(CheckoutDrawables.masterCard),
+                      width: Dimens.iconMedium,
+                      height: Dimens.iconSmall,
+                      boxFit: BoxFit.contain,
+                      borderRadius: 0,
+                    ),
+                  )
+                : SizedBox.shrink(),
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide.none,
               borderRadius: BorderRadius.circular(Dimens.inputBorderRadius),
@@ -134,20 +128,22 @@ class _NewBankCardFormState extends State<NewBankCardForm> {
                     CardExpiryFormatter(),
                   ],
                   onChanged: (val) {
-                    if (val.trim().length == 5){
+                    if (val.trim().length == 5) {
                       FocusScope.of(context).requestFocus(cvvFocusNode);
                     }
                     widget.onNewCardDateChanged?.call(val);
                   },
                   validator: (value) {
-                    if (value == null || value.isEmpty || value.length < 5)
+                    if (value == null || value.isEmpty || value.length < 5) {
                       return CheckoutStrings.invalidDateFormat;
+                    }
                     return null;
                   },
                   focusedBorder: OutlineInputBorder(
                     borderSide: BorderSide.none,
-                    borderRadius:
-                        BorderRadius.circular(Dimens.inputBorderRadius),
+                    borderRadius: BorderRadius.circular(
+                      Dimens.inputBorderRadius,
+                    ),
                   ),
                   // contentPadding: symmetricPad(
                   //   horizontal: AppDimens.paddingDefault,
@@ -180,8 +176,9 @@ class _NewBankCardFormState extends State<NewBankCardForm> {
                   },
                   focusedBorder: OutlineInputBorder(
                     borderSide: BorderSide.none,
-                    borderRadius:
-                        BorderRadius.circular(Dimens.inputBorderRadius),
+                    borderRadius: BorderRadius.circular(
+                      Dimens.inputBorderRadius,
+                    ),
                   ),
                   // contentPadding: symmetricPad(
                   //   horizontal: AppDimens.paddingDefault,
@@ -201,63 +198,21 @@ class _NewBankCardFormState extends State<NewBankCardForm> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(CheckoutStrings.saveCardForFuture,
-                    style: AppTextStyle.body2()),
-
-                CContainer(
-                  padding: symmetricPad(
-                    horizontal: Dimens.paddingDefaultMini,
-                    vertical: Dimens.paddingDefaultMini,
-                  ),
-                  borderRadius: BorderRadius.circular(
-                    Dimens.defaultBorderRadiusLarge,
-                  ),
-                  width: Dimens.radioButtonSize,
-                  color: saveCardForFuture
-                      ? ThemeConfig.themeColor
-                      : HubtelColors.neutral.shade400,
-                  child: AnimatedToggleSwitch<bool>.dual(
-                      current: saveCardForFuture,
-                      first: false,
-                      second: true,
-                      height: Dimens.defaultIconNormal,
-                      indicatorSize: const Size(
-                        Dimens.defaultIconNormal,
-                        Dimens.defaultIconNormal,
-                      ),
-                      dif: 0,
-                      borderColor: Colors.transparent,
-                      innerColor: Colors.transparent,
-                      indicatorColor: HubtelColors.neutral.shade50,
-                      iconRadius: 60,
-                      // customIconBuilder: (context, local, global) => CContainer(
-                      //       color: AppColors.white,
-                      //       // shape: BoxShape.circle,
-                      //       // width: 40,
-                      //       // height: 40,
-                      //     ),
-                      indicatorBorderRadius: BorderRadius.circular(
-                        Dimens.defaultStoreItemCardWidth,
-                      ),
-                      onChanged: (value) {
-                        setState(() {
-                          saveCardForFuture = value;
-                          widget.onCardSaveChecked(value);
-                        });
-                      }),
+                Text(
+                  CheckoutStrings.saveCardForFuture,
+                  style: AppTextStyle.body2(),
                 ),
-                // Checkbox(
-                //   value: saveCardForFuture,
-                //   onChanged: (value) {
-                //     setState(() {
-                //       saveCardForFuture = value ?? false;
-                //       widget.onCardSaveChecked(value);
-                //     });
-                //   },
-                // ),
+                Switch(
+                  value: saveCardForFuture,
+                  activeTrackColor: ThemeConfig.themeColor,
+                  onChanged: (value) {
+                    setState(() => saveCardForFuture = value);
+                    widget.onCardSaveChecked(value);
+                  },
+                ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );

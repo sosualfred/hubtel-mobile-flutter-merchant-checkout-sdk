@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core_ui.dart';
 
-loadingDialog(BuildContext context, {String? loadingText}) {
-  showDialog(
+void loadingDialog(BuildContext context, {String? loadingText}) {
+  showCheckoutDialog(
     context: context,
     barrierDismissible: false,
     builder: (context) => AlertDialog(
@@ -16,15 +16,12 @@ loadingDialog(BuildContext context, {String? loadingText}) {
           SizedBox(
             height: 40,
             width: 40,
-            child: LoadingIndicator(
+            child: CheckoutLoadingIndicator(
               loaderColor: ThemeConfig.themeColor,
             ),
           ),
           const SizedBox(height: 15),
-          Text(
-            loadingText ?? 'Loading...',
-            style: AppTextStyle.body2(),
-          ),
+          Text(loadingText ?? 'Loading...', style: AppTextStyle.body2()),
         ],
       ),
     ),

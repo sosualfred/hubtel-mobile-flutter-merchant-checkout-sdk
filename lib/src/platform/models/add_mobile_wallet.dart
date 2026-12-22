@@ -1,4 +1,3 @@
-
 import '../../network_manager/network_manager.dart';
 
 class AddMobileWalletBody implements Serializable {
@@ -20,6 +19,7 @@ class AddMobileWalletBody implements Serializable {
     );
   }
 
+  @override
   Map<String, dynamic> toMap() {
     return {
       'accountNo': accountNo,

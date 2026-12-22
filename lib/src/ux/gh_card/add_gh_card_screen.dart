@@ -1,6 +1,4 @@
-import 'dart:developer';
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import '/src/extensions/widget_extensions.dart';
 import '/src/ux/view_model/checkout_view_model.dart';
@@ -12,9 +10,9 @@ import '../../resources/resources.dart';
 import 'gh_card_verification_screen.dart';
 
 class AddGhCardScreen extends StatefulWidget {
-  String mobileNumber;
+  final String mobileNumber;
 
-  AddGhCardScreen({super.key, required this.mobileNumber});
+  const AddGhCardScreen({super.key, required this.mobileNumber});
 
   @override
   State<AddGhCardScreen> createState() => _AddGhCardScreenState();
@@ -39,7 +37,7 @@ class _AddGhCardScreenState extends State<AddGhCardScreen> {
             builder: (context, uiModel, child) => CustomButton(
               title: 'Submit'.toUpperCase(),
               isEnabled: state.value.isButtonEnabled,
-              buttonAction: () => _performVerificationDetailsCheck(context),
+              buttonAction: () => _performVerificationDetailsCheck(),
               loading: state.value.isButtonLoading,
               isDisabledBgColor: HubtelColors.lighterGrey,
               disabledTitleColor: HubtelColors.grey,
@@ -62,8 +60,9 @@ class _AddGhCardScreenState extends State<AddGhCardScreen> {
                 Center(
                   child: Text(
                     'Verify your Government ID',
-                    style: AppTextStyle.body2()
-                        .copyWith(fontWeight: FontWeight.w700),
+                    style: AppTextStyle.body2().copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -79,10 +78,7 @@ class _AddGhCardScreenState extends State<AddGhCardScreen> {
                   ),
                 ),
                 const SizedBox(height: Dimens.paddingDefault),
-                Text(
-                  'Ghana Card',
-                  style: AppTextStyle.body2(),
-                ),
+                Text('Ghana Card', style: AppTextStyle.body2()),
                 const SizedBox(height: Dimens.paddingNano),
                 InputField(
                   controller: _cardController,
@@ -103,15 +99,20 @@ class _AddGhCardScreenState extends State<AddGhCardScreen> {
     );
   }
 
-  _performVerificationDetailsCheck(BuildContext context) async {
+  Future<void> _performVerificationDetailsCheck() async {
     final verificationReqParams = IDVerificationBody.create(
-        widget.mobileNumber ?? "", state.value.cardNumber);
+      widget.mobileNumber,
+      state.value.cardNumber,
+    );
 
     widget.showLoadingDialog(
-        context: context, text: CheckoutStrings.pleaseWait);
+      context: context,
+      text: CheckoutStrings.pleaseWait,
+    );
 
-    final result =
-        await viewModel.intakeIdDetails(params: verificationReqParams);
+    final result = await viewModel.intakeIdDetails(
+      params: verificationReqParams,
+    );
 
     if (!mounted) return;
 
@@ -120,14 +121,19 @@ class _AddGhCardScreenState extends State<AddGhCardScreen> {
     if (result.state == UiState.success) {
       Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (context) => GhanaCardVerificationScreen(
-            verificationResponse: result.data,
-          ),
+        CheckoutPageRoute(
+          builder: (context) =>
+              GhanaCardVerificationScreen(verificationResponse: result.data),
         ),
       );
     } else {
-      widget.showErrorDialog(context: context, message: result.message, onOkayTap: (){Navigator.pop(context);});
+      widget.showErrorDialog(
+        context: context,
+        message: result.message,
+        onOkayTap: () {
+          Navigator.pop(context);
+        },
+      );
     }
   }
 }
@@ -135,10 +141,9 @@ class _AddGhCardScreenState extends State<AddGhCardScreen> {
 class _AddGhCardState extends ValueNotifier<_AddGhCardUiModel> {
   _AddGhCardState() : super(_AddGhCardUiModel());
 
-  onCardNumberChanged(String number) {
+  void onCardNumberChanged(String number) {
     value.cardNumber = number;
     value.isButtonEnabled = value.cardNumber.length >= 15;
-    log(value.cardNumber, name: '$runtimeType');
     notifyListeners();
   }
 

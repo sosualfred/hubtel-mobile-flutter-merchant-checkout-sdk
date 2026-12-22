@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core_ui.dart';
 
@@ -27,43 +27,42 @@ class AppPage extends StatelessWidget {
   final PreferredSizeWidget? bottom;
   final Color? appBarBackgroundColor;
 
-  const AppPage(
-      {required this.body,
-      this.bottomNavigation,
-      this.pageDecoration,
-      this.onBackPressed,
-      this.actions,
-      Key? key,
-      this.elevation,
-      this.title,
-      this.titleStyle,
-      this.imageUrl,
-      this.withImage,
-      this.hideBackNavigation,
-      this.bottom,
-      this.appBarBackgroundColor})
-      : super(key: key);
+  const AppPage({
+    required this.body,
+    this.bottomNavigation,
+    this.pageDecoration,
+    this.onBackPressed,
+    this.actions,
+    super.key,
+    this.elevation,
+    this.title,
+    this.titleStyle,
+    this.imageUrl,
+    this.withImage,
+    this.hideBackNavigation,
+    this.bottom,
+    this.appBarBackgroundColor,
+  });
 
   @override
   Widget build(BuildContext context) {
-    var _appBar = AppBar(
+    var appBar = AppBar(
       automaticallyImplyLeading: false,
       backgroundColor: appBarBackgroundColor ?? Colors.white,
       elevation: elevation ?? 0.5,
       centerTitle: true,
       leading: hideBackNavigation == true ? null : back(context),
-      title: Text(title ?? '',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: titleStyle ??
-              AppTextStyle.headline3().copyWith(
-                fontWeight: FontWeight.w700,
-              )),
+      title: Text(
+        title ?? '',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style:
+            titleStyle ??
+            AppTextStyle.headline3().copyWith(fontWeight: FontWeight.w700),
+      ),
       bottom: bottom,
       actions: actions ?? [],
     );
-
-    var _bottomNavigation = bottomNavigation;
 
     if (bottomNavigation == null) {
       return GestureDetector(
@@ -85,7 +84,7 @@ class AppPage extends StatelessWidget {
         child: Scaffold(
           backgroundColor:
               pageDecoration?.backgroundColor ?? HubtelColors.white,
-          appBar: _appBar,
+          appBar: appBar,
           body: SafeArea(child: body),
         ),
       );
@@ -109,32 +108,31 @@ class AppPage extends StatelessWidget {
       },
       child: Scaffold(
         backgroundColor: pageDecoration?.backgroundColor ?? HubtelColors.white,
-        appBar: _appBar,
-        body: SafeArea(
-          child: body,
-        ),
-        bottomNavigationBar: _bottomNavigation,
+        appBar: appBar,
+        body: SafeArea(child: body),
+        bottomNavigationBar: bottomNavigation,
       ),
     );
   }
 
   Widget back(BuildContext context) {
     return Container(
-        padding: const EdgeInsets.only(left: Dimens.zero),
-        child: InkResponse(
-          onTap: () {
-            if (onBackPressed != null) {
-              onBackPressed?.call();
-            } else {
-              Navigator.pop(context);
-            } //Navigation.openHelp(context: context);
-          },
-          child: const Icon(
-            Icons.chevron_left,
-            size: Dimens.iconMediumLarge,
-            color: HubtelColors.black,
-          ),
-        ));
+      padding: const EdgeInsets.only(left: Dimens.zero),
+      child: InkResponse(
+        onTap: () {
+          if (onBackPressed != null) {
+            onBackPressed?.call();
+          } else {
+            Navigator.pop(context);
+          } //Navigation.openHelp(context: context);
+        },
+        child: const Icon(
+          Icons.chevron_left,
+          size: Dimens.iconMediumLarge,
+          color: HubtelColors.black,
+        ),
+      ),
+    );
   }
 }
 
@@ -144,21 +142,23 @@ class GetTitle extends StatelessWidget {
   final String? imageUrl;
   final bool? withImage;
 
-  const GetTitle(
-      {Key? key,
-      this.horizontalPadding,
-      this.title,
-      this.imageUrl,
-      this.withImage})
-      : super(key: key);
+  const GetTitle({
+    super.key,
+    this.horizontalPadding,
+    this.title,
+    this.imageUrl,
+    this.withImage,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Text(title ?? '',
-        style: const TextStyle(
-          color: HubtelColors.black,
-          fontWeight: FontWeight.normal,
-          fontSize: Dimens.h2,
-        ));
+    return Text(
+      title ?? '',
+      style: const TextStyle(
+        color: HubtelColors.black,
+        fontWeight: FontWeight.normal,
+        fontSize: Dimens.h2,
+      ),
+    );
   }
 }

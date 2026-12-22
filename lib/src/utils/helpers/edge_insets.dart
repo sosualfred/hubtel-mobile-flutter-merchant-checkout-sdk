@@ -1,10 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-
-EdgeInsets symmetricPad({
-  double? vertical,
-  double? horizontal,
-}) {
+EdgeInsets symmetricPad({double? vertical, double? horizontal}) {
   return EdgeInsets.symmetric(
     vertical: vertical ?? 0.0,
     horizontal: horizontal ?? 0.0,

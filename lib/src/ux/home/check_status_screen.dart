@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../platform/models/models.dart';
 import '../view_model/checkout_view_model.dart';
@@ -12,17 +12,16 @@ class CheckStatusScreen extends StatefulWidget {
   final MomoResponse checkoutResponse;
 
   final viewModel = CheckoutViewModel();
-  late final ThemeConfig? themeConfig;
+  final ThemeConfig? themeConfig;
   final String? checkoutChannel;
   final WalletType? walletType;
-
 
   CheckStatusScreen({
     super.key,
     required this.checkoutResponse,
     this.themeConfig,
     this.checkoutChannel,
-    this.walletType
+    this.walletType,
   });
 
   @override
@@ -62,7 +61,7 @@ class _CheckStatusScreenState extends State<CheckStatusScreen> {
               fontWeight: FontWeight.w800,
             ),
           ),
-        )
+        ),
       ],
       body: Column(
         children: [
@@ -72,41 +71,43 @@ class _CheckStatusScreenState extends State<CheckStatusScreen> {
                   ? Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        LoadingIndicator(
+                        CheckoutLoadingIndicator(
                           loaderColor: ThemeConfig.themeColor,
                         ),
                         const SizedBox(height: 24.0),
-                        const Text('Checking status...',
-                            style: TextStyle(fontWeight: FontWeight.bold)),
+                        const Text(
+                          'Checking status...',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ],
                     )
                   : switch (paymentStatus) {
                       PaymentStatus.unspecified => paymentStatusContent(
-                          assetPath: CheckoutDrawables.processingPayment,
-                          description:
-                              CheckoutStrings.yourPaymentIsBeingProcessed,
-                        ),
+                        assetPath: CheckoutDrawables.processingPayment,
+                        description:
+                            CheckoutStrings.yourPaymentIsBeingProcessed,
+                      ),
                       PaymentStatus.unpaid => paymentStatusContent(
-                          assetPath: CheckoutDrawables.transactionError,
-                          description: paymentStatusErrorMessage,
-                        ),
+                        assetPath: CheckoutDrawables.transactionError,
+                        description: paymentStatusErrorMessage,
+                      ),
                       PaymentStatus.paid => paymentStatusContent(
-                          assetPath: CheckoutDrawables.transactionSuccessful,
-                          description: CheckoutStrings.transactionSuccessful,
-                        ),
+                        assetPath: CheckoutDrawables.transactionSuccessful,
+                        description: CheckoutStrings.transactionSuccessful,
+                      ),
                       PaymentStatus.pending => paymentStatusContent(
-                          assetPath: CheckoutDrawables.transactionPending,
-                          description: CheckoutStrings
-                              .yourPaymentIsBeingProcessedCheckAgain,
-                        ),
+                        assetPath: CheckoutDrawables.transactionPending,
+                        description: CheckoutStrings
+                            .yourPaymentIsBeingProcessedCheckAgain,
+                      ),
                       PaymentStatus.expired => paymentStatusContent(
-                          assetPath: CheckoutDrawables.transactionError,
-                          description: paymentStatusErrorMessage,
-                        ),
+                        assetPath: CheckoutDrawables.transactionError,
+                        description: paymentStatusErrorMessage,
+                      ),
                       PaymentStatus.failed => paymentStatusContent(
-                          assetPath: CheckoutDrawables.transactionError,
-                          description: paymentStatusErrorMessage,
-                        )
+                        assetPath: CheckoutDrawables.transactionError,
+                        description: paymentStatusErrorMessage,
+                      ),
                     },
             ),
           ),
@@ -125,10 +126,12 @@ class _CheckStatusScreenState extends State<CheckStatusScreen> {
                 PaymentStatus.unpaid => CheckoutStrings.done.toUpperCase(),
                 PaymentStatus.expired => CheckoutStrings.done.toUpperCase(),
                 PaymentStatus.failed => CheckoutStrings.done.toUpperCase(),
-                PaymentStatus.pending => showPendingTimer
-                    ? CheckoutStrings.checkAgainTimeLeft(timeLeft: timeLeft)
-                        .toUpperCase()
-                    : CheckoutStrings.checkAgain.toUpperCase(),
+                PaymentStatus.pending =>
+                  showPendingTimer
+                      ? CheckoutStrings.checkAgainTimeLeft(
+                          timeLeft: timeLeft,
+                        ).toUpperCase()
+                      : CheckoutStrings.checkAgain.toUpperCase(),
               },
               buttonAction: onButtonClick,
               isDisabledBgColor: const Color(0xFFF8F9FB),
@@ -138,24 +141,22 @@ class _CheckStatusScreenState extends State<CheckStatusScreen> {
               isEnabled:
                   !showPendingTimer || paymentStatus == PaymentStatus.paid,
             ),
-          )
+          ),
         ],
       ),
     );
   }
 
   void startTimer() {
-    Timer.periodic(
-      const Duration(seconds: 1),
-      (timer) {
-        if (timeLeft > 0) setState(() => timeLeft--);
-        if (timeLeft == 0) {
-          timer.cancel();
-          showPendingTimer = false;
-          setState(() => timeLeft = 5);
-        }
-      },
-    );
+    Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) return timer.cancel();
+      if (timeLeft > 0) setState(() => timeLeft--);
+      if (timeLeft == 0) {
+        timer.cancel();
+        showPendingTimer = false;
+        setState(() => timeLeft = 5);
+      }
+    });
   }
 
   Widget paymentStatusContent({
@@ -174,25 +175,31 @@ class _CheckStatusScreenState extends State<CheckStatusScreen> {
             textAlign: TextAlign.center,
             style: AppTextStyle.body2(),
           ),
-        )
+        ),
       ],
     );
   }
 
-  onButtonClick() async {
-    final isPaymentStatusPaidOrFailed = paymentStatus == PaymentStatus.paid ||
-        paymentStatus == PaymentStatus.failed;
-      print('payment Status $paymentStatus');
-
+  Future<void> onButtonClick() async {
     if (paymentStatus == PaymentStatus.paid) {
-      final checkoutPaymentStatus = CheckoutCompletionStatus(status: UnifiedCheckoutPaymentStatus.paymentSuccess, transactionId: widget.checkoutResponse.transactionId ?? "", paymentChannel: widget.checkoutChannel, paymentType: widget.walletType?.optionValue);
+      final checkoutPaymentStatus = CheckoutCompletionStatus(
+        status: UnifiedCheckoutPaymentStatus.paymentSuccess,
+        transactionId: widget.checkoutResponse.transactionId ?? "",
+        paymentChannel: widget.checkoutChannel,
+        paymentType: widget.walletType?.optionValue,
+      );
       Navigator.pop(context);
       Navigator.pop(context, checkoutPaymentStatus);
       return;
     }
 
     if (paymentStatus == PaymentStatus.failed) {
-      final checkoutPaymentStatus = CheckoutCompletionStatus(status: UnifiedCheckoutPaymentStatus.paymentFailed, transactionId: widget.checkoutResponse.transactionId ?? "", paymentChannel: widget.checkoutChannel, paymentType: widget.walletType?.optionValue);
+      final checkoutPaymentStatus = CheckoutCompletionStatus(
+        status: UnifiedCheckoutPaymentStatus.paymentFailed,
+        transactionId: widget.checkoutResponse.transactionId ?? "",
+        paymentChannel: widget.checkoutChannel,
+        paymentType: widget.walletType?.optionValue,
+      );
       Navigator.pop(context);
       Navigator.pop(context, checkoutPaymentStatus);
       return;
@@ -206,8 +213,10 @@ class _CheckStatusScreenState extends State<CheckStatusScreen> {
 
     final clientReference = widget.checkoutResponse.clientReference ?? "";
     setState(() => isLoading = true);
-    final status =
-        await widget.viewModel.checkStatus(clientReference: clientReference);
+    final status = await widget.viewModel.checkStatus(
+      clientReference: clientReference,
+    );
+    if (!mounted) return;
     setState(() {
       paymentStatus = status.data?.paymentStatus ?? PaymentStatus.pending;
       paymentStatusErrorMessage = paymentStatus == PaymentStatus.failed

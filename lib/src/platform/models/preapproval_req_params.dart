@@ -8,7 +8,12 @@ class PreapprovalConfirm implements Serializable {
   String description;
 
   PreapprovalConfirm.create(
-      this.channel, this.amount, this.clientReference, this.customerMsisdn, this.description);
+    this.channel,
+    this.amount,
+    this.clientReference,
+    this.customerMsisdn,
+    this.description,
+  );
 
   @override
   Map<String, dynamic> toMap() {
@@ -17,7 +22,7 @@ class PreapprovalConfirm implements Serializable {
       "amount": amount,
       "clientReference": clientReference,
       "customerMsisdn": customerMsisdn,
-      "description": description
+      "description": description,
     };
   }
 }

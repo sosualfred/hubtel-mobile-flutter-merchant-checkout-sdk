@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../core_ui/core_ui.dart';
@@ -34,11 +34,7 @@ class ConfirmationCard extends StatelessWidget {
           children: [
             SvgPicture.asset(icon),
             const Padding(padding: EdgeInsets.only(bottom: 8.0)),
-            Center(
-                child: Text(
-              '$summary',
-              style: AppTextStyle.body2(),
-            )),
+            Center(child: Text('$summary', style: AppTextStyle.body2())),
             const Padding(padding: EdgeInsets.only(bottom: 8.0)),
             Center(
               child: Padding(
@@ -52,22 +48,17 @@ class ConfirmationCard extends StatelessWidget {
     );
   }
 
-  _buildMessageText(bool isRich) {
+  Widget _buildMessageText(bool isRich) {
     if (isRich) {
       assert(colorMessage != null);
       return RichText(
         text: TextSpan(
-          style: const TextStyle(
-            fontSize: 14.0,
-            color: Colors.black,
-          ),
+          style: const TextStyle(fontSize: 14.0, color: Colors.black),
           children: <TextSpan>[
             TextSpan(text: message),
             TextSpan(
               text: colorMessage,
-              style: const TextStyle(
-                color: CheckoutColors.successTextColor,
-              ),
+              style: const TextStyle(color: CheckoutColors.successTextColor),
             ),
           ],
         ),
@@ -75,9 +66,6 @@ class ConfirmationCard extends StatelessWidget {
     }
 
     assert(colorMessage == null);
-    return Text(
-      '$message',
-      style: AppTextStyle.body2(),
-    );
+    return Text('$message', style: AppTextStyle.body2());
   }
 }

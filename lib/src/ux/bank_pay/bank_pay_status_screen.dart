@@ -1,8 +1,5 @@
-
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:hubtel_merchant_checkout_sdk/src/platform/models/checkout_completion_status.dart';
 import '/src/core_ui/core_ui.dart';
 
 import '../../platform/models/models.dart';
@@ -64,9 +61,7 @@ class BankPayStatusScreen extends StatelessWidget {
                         color: ThemeConfig.themeColor,
                       ),
                     ),
-                    TextSpan(
-                      text: CheckoutStrings.paymentPlatform,
-                    ),
+                    TextSpan(text: CheckoutStrings.paymentPlatform),
                   ],
                 ),
               ),
@@ -94,12 +89,13 @@ class BankPayStatusScreen extends StatelessWidget {
     );
   }
 
-  onOkayButtonClicked(BuildContext context) async {
-    print(CheckoutRequirements.routeName);
+  Future<void> onOkayButtonClicked(BuildContext context) async {
     Navigator.pop(context);
     Navigator.pop(context);
-    final checkoutStatus = CheckoutCompletionStatus(status: UnifiedCheckoutPaymentStatus.pending, transactionId: "");
+    final checkoutStatus = CheckoutCompletionStatus(
+      status: UnifiedCheckoutPaymentStatus.pending,
+      transactionId: "",
+    );
     Navigator.pop(context, checkoutStatus);
-
   }
 }

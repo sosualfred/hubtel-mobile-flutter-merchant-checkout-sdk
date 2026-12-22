@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '/src/core_ui/core_ui.dart';
 import '../../resources/resources.dart';
@@ -22,9 +22,9 @@ class VerificationCard extends StatelessWidget {
             child: Text(
               CheckoutStrings.verificationSuccess,
               textAlign: TextAlign.center,
-              style: AppTextStyle.headline4()
+              style: AppTextStyle.headline4(),
             ),
-          )
+          ),
         ],
       ),
     );

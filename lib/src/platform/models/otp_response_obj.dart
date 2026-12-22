@@ -1,7 +1,6 @@
-
 import 'package:hubtel_merchant_checkout_sdk/src/network_manager/network_manager.dart';
 
-class OtpResponse  implements Serializable{
+class OtpResponse implements Serializable {
   final String? customerMsisdn;
   final String? verificationType;
   final String? preapprovalStatus;
@@ -28,8 +27,6 @@ class OtpResponse  implements Serializable{
 
   @override
   Map<String, dynamic> toMap() {
-    return  {
-      'customerMsisdn': customerMsisdn
-    };
+    return {'customerMsisdn': customerMsisdn};
   }
 }

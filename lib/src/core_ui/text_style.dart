@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core_ui.dart';
 
-const TextStyle _baseTextStyle = TextStyle(
-  fontFamily: AppTextStyle.nunitoSans,
-);
+const TextStyle _baseTextStyle = TextStyle(fontFamily: AppTextStyle.nunitoSans);
 
 class AppTextStyle {
   static const nunitoSans = 'NunitoSans';
@@ -90,39 +88,14 @@ class AppTextStyle {
   }
 }
 
+/// The checkout's colors.
 class ThemeConfig {
-  late final Color _primaryColor;
+  /// Creates a theme that uses [primaryColor] for buttons and highlights.
+  ThemeConfig({required this.primaryColor});
 
-  ThemeConfig({required primaryColor}) {
-    _primaryColor = primaryColor;
-  }
+  /// The color of buttons and highlights.
+  final Color primaryColor;
 
-  Color get primaryColor => _primaryColor;
-
-  static TextTheme textTheme = TextTheme(
-    /// Largest of the display styles. [headline1]
-    displayLarge: AppTextStyle.headline1(),
-
-    /// Largest of the display styles. [headline2]
-    displayMedium: AppTextStyle.headline2(),
-
-    /// Largest of the display styles. [headline3]
-    displaySmall: AppTextStyle.headline3(),
-
-    /// Largest of the display styles. [headline4]
-    headlineMedium: AppTextStyle.headline4(),
-
-    /// Largest of the display styles. [headline5]
-    headlineSmall: AppTextStyle.headline5(),
-
-    /// Largest of the display styles. [headline6]
-    titleLarge: AppTextStyle.headline6(),
-
-    bodyLarge: AppTextStyle.body1(),
-
-    labelLarge: AppTextStyle.button(),
-    bodySmall: AppTextStyle.body2(), // use for caption
-  );
-
+  /// The color of the checkout on screen, taken from its `themeConfig`.
   static Color themeColor = HubtelColors.teal;
 }

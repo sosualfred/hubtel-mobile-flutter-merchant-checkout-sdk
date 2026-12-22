@@ -2,8 +2,6 @@ import 'package:intl/intl.dart';
 
 import '../platform/models/models.dart';
 
-
-
 class HtmlRequirements {
   final String imageUrl;
   final String clientName;
@@ -38,8 +36,9 @@ class HTMLStrings {
   }
 
   static String generateString(
-      HtmlRequirements requirements, MomoResponse? checkoutResponse) {
-    print("heere${checkoutResponse.toString()}");
+    HtmlRequirements requirements,
+    MomoResponse? checkoutResponse,
+  ) {
     return '''
 <!DOCTYPE html>
 <html lang="en">

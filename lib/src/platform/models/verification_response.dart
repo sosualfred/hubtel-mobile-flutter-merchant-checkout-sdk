@@ -1,10 +1,7 @@
 import '../../network_manager/network_manager.dart';
 import 'customer_verification_body.dart';
 
-enum VerificationStatus {
-  verified,
-  unverified;
-}
+enum VerificationStatus { verified, unverified }
 
 class VerificationResponse implements Serializable {
   final String? status;
@@ -61,6 +58,7 @@ class VerificationResponse implements Serializable {
     );
   }
 
+  @override
   Map<String, dynamic> toMap() {
     return {
       'status': status,

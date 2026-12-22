@@ -1,27 +1,34 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core_ui.dart';
 
 class HBRoundedDialog extends StatelessWidget {
-  double? borderRadius;
+  final double? borderRadius;
 
-  Widget widget;
+  final Widget widget;
 
-  EdgeInsetsGeometry? padding;
+  final EdgeInsetsGeometry? padding;
 
-  HBRoundedDialog(
-      {Key? key, required this.widget, this.borderRadius, this.padding})
-      : super(key: key);
+  const HBRoundedDialog({
+    super.key,
+    required this.widget,
+    this.borderRadius,
+    this.padding,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      insetPadding:
-          const EdgeInsets.symmetric(horizontal: Dimens.paddingMedium),
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: Dimens.paddingMedium,
+      ),
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(borderRadius ?? 16)),
+        borderRadius: BorderRadius.circular(borderRadius ?? 16),
+      ),
       child: Padding(
-          padding: padding ?? const EdgeInsets.all(16.0), child: widget),
+        padding: padding ?? const EdgeInsets.all(16.0),
+        child: widget,
+      ),
     );
   }
 }

@@ -19,40 +19,47 @@ class CheckoutEndPoint with EndPointCore {
 
   final String customerMsisdn;
 
-  CheckoutEndPoint(
-      {required this.merchantId,
-      required this.customerMsisdn,
-      required String apiKey}) {
+  CheckoutEndPoint({
+    required this.merchantId,
+    required this.customerMsisdn,
+    required String apiKey,
+  }) {
     this.apiKey = apiKey;
   }
 
   Future<ApiEndPoint> getReceiveMoneyEndpoint(
-      MobileMoneyPaymentRequest request) {
+    MobileMoneyPaymentRequest request,
+  ) {
     return createEndpoint(
-        authority: _basePath,
-        path:
-            '/api/v1/merchant/$merchantId/unifiedcheckout/receive/mobilemoney/prompt',
-        requestType: HttpVerb.POST,
-        body: request.toMap());
+      authority: _basePath,
+      path:
+          '/api/v1/merchant/$merchantId/unifiedcheckout/receive/mobilemoney/prompt',
+      requestType: HttpVerb.POST,
+      body: request.toMap(),
+    );
   }
 
   Future<ApiEndPoint> getDirectDebitEndPoint(
-      MobileMoneyPaymentRequest request) {
+    MobileMoneyPaymentRequest request,
+  ) {
     return createEndpoint(
-        authority: _basePath,
-        path:
-            '/api/v1/merchant/$merchantId/unifiedcheckout/receive/mobilemoney/directdebit',
-        requestType: HttpVerb.POST,
-        body: request.toMap());
+      authority: _basePath,
+      path:
+          '/api/v1/merchant/$merchantId/unifiedcheckout/receive/mobilemoney/directdebit',
+      requestType: HttpVerb.POST,
+      body: request.toMap(),
+    );
   }
 
   Future<ApiEndPoint> getPreApprovalConfirmEndPoint(
-      PreapprovalConfirm request) {
+    PreapprovalConfirm request,
+  ) {
     return createEndpoint(
-        authority: _basePath,
-        path: 'api/v1/merchant/$merchantId/unifiedcheckout/preapprovalconfirm',
-        requestType: HttpVerb.POST,
-        body: request.toMap());
+      authority: _basePath,
+      path: 'api/v1/merchant/$merchantId/unifiedcheckout/preapprovalconfirm',
+      requestType: HttpVerb.POST,
+      body: request.toMap(),
+    );
   }
 
   Future<ApiEndPoint> fetchChannels() {
@@ -65,71 +72,84 @@ class CheckoutEndPoint with EndPointCore {
 
   Future<ApiEndPoint> fetchWallets() {
     return createEndpoint(
-        authority: _basePath,
-        path:
-            'api/v1/merchant/$merchantId/unifiedcheckout/wallets/$customerMsisdn',
-        requestType: HttpVerb.GET);
+      authority: _basePath,
+      path:
+          'api/v1/merchant/$merchantId/unifiedcheckout/wallets/$customerMsisdn',
+      requestType: HttpVerb.GET,
+    );
   }
 
-  Future<ApiEndPoint> fetchFees(
-      {required String channel, required double amount}) {
+  Future<ApiEndPoint> fetchFees({
+    required String channel,
+    required double amount,
+  }) {
     return createEndpoint(
-        authority: _basePath,
-        path: 'api/v1/merchant/$merchantId/unifiedcheckout/feecalculation',
-        requestType: HttpVerb.GET,
-        body: {'Channel': channel, 'amount': amount.formatDoubleToString()});
+      authority: _basePath,
+      path: 'api/v1/merchant/$merchantId/unifiedcheckout/feecalculation',
+      requestType: HttpVerb.GET,
+      body: {'Channel': channel, 'amount': amount.formatDoubleToString()},
+    );
   }
 
   Future<ApiEndPoint> checkStatus({required String clientReference}) {
     return createEndpoint(
-        authority: _basePath,
-        path: 'api/v1/merchant/$merchantId/unifiedcheckout/statuscheck',
-        requestType: HttpVerb.GET,
-        body: {'clientReference': clientReference});
+      authority: _basePath,
+      path: 'api/v1/merchant/$merchantId/unifiedcheckout/statuscheck',
+      requestType: HttpVerb.GET,
+      body: {'clientReference': clientReference},
+    );
   }
 
-  Future<ApiEndPoint> setupDeviceForBankPayment(
-      {required SetupPayerAuthRequest requestBody}) {
+  Future<ApiEndPoint> setupDeviceForBankPayment({
+    required SetupPayerAuthRequest requestBody,
+  }) {
     return createEndpoint(
-        authority: _basePath,
-        path: 'api/v1/merchant/$merchantId/cardnotpresent/setup-payerauth',
-        requestType: HttpVerb.POST,
-        body: requestBody.toMap());
+      authority: _basePath,
+      path: 'api/v1/merchant/$merchantId/cardnotpresent/setup-payerauth',
+      requestType: HttpVerb.POST,
+      body: requestBody.toMap(),
+    );
   }
 
   Future<ApiEndPoint> makeEnrollment({required String transactionId}) {
     return createEndpoint(
-        authority: _basePath,
-        path:
-            'api/v1/merchant/$merchantId/cardnotpresent/enroll-payerauth/$transactionId',
-        requestType: HttpVerb.GET);
+      authority: _basePath,
+      path:
+          'api/v1/merchant/$merchantId/cardnotpresent/enroll-payerauth/$transactionId',
+      requestType: HttpVerb.GET,
+    );
   }
 
-  Future<ApiEndPoint> setupDeviceForBankPaymentAccessBank(
-      {required SetupPayerAuthRequest requestBody}) {
+  Future<ApiEndPoint> setupDeviceForBankPaymentAccessBank({
+    required SetupPayerAuthRequest requestBody,
+  }) {
     return createEndpoint(
-        authority: _basePath,
-        requestType: HttpVerb.POST,
-        path:
-            '/api/v1/merchant/$merchantId/cardnotpresentunified/initiate-authentication',
-        body: requestBody.toMap());
+      authority: _basePath,
+      requestType: HttpVerb.POST,
+      path:
+          '/api/v1/merchant/$merchantId/cardnotpresentunified/initiate-authentication',
+      body: requestBody.toMap(),
+    );
   }
 
-  Future<ApiEndPoint> makeEnrollmentAccessBank(
-      {required String transactionId}) {
+  Future<ApiEndPoint> makeEnrollmentAccessBank({
+    required String transactionId,
+  }) {
     return createEndpoint(
-        authority: _basePath,
-        path:
-            '/api/v1/merchant/$merchantId/cardnotpresentunified/authenticate-payer/$transactionId',
-        requestType: HttpVerb.POST);
+      authority: _basePath,
+      path:
+          '/api/v1/merchant/$merchantId/cardnotpresentunified/authenticate-payer/$transactionId',
+      requestType: HttpVerb.POST,
+    );
   }
 
   Future<ApiEndPoint> addMobileWallet({required AddMobileWalletBody request}) {
     return createEndpoint(
-        authority: _basePath,
-        path: 'api/v1/merchant/$merchantId/unifiedcheckout/addwallet',
-        requestType: HttpVerb.POST,
-        body: request.toMap());
+      authority: _basePath,
+      path: 'api/v1/merchant/$merchantId/unifiedcheckout/addwallet',
+      requestType: HttpVerb.POST,
+      body: request.toMap(),
+    );
   }
 
   Future<ApiEndPoint> checkUserVerification({required String mobileNumber}) {
@@ -151,26 +171,29 @@ class CheckoutEndPoint with EndPointCore {
 
   Future<ApiEndPoint> intakeUserInput({required IDVerificationBody params}) {
     return createEndpoint(
-        authority: _basePath,
-        path: 'api/v1/merchant/$merchantId/ghanacardkyc/addghanacard',
-        requestType: HttpVerb.GET,
-        body: params.toMap());
+      authority: _basePath,
+      path: 'api/v1/merchant/$merchantId/ghanacardkyc/addghanacard',
+      requestType: HttpVerb.GET,
+      body: params.toMap(),
+    );
   }
 
   Future<ApiEndPoint> otpVerification({required OtpBodyRequest request}) {
     return createEndpoint(
-        authority: _basePath,
-        path: 'api/v1/merchant/$merchantId/unifiedcheckout/verifyotp',
-        requestType: HttpVerb.POST,
-        body: request.toMap());
+      authority: _basePath,
+      path: 'api/v1/merchant/$merchantId/unifiedcheckout/verifyotp',
+      requestType: HttpVerb.POST,
+      body: request.toMap(),
+    );
   }
 
   Future<ApiEndPoint> getOtp({required OtpRequestBody requestBody}) {
     return createEndpoint(
-        authority: _basePath,
-        path: 'api/v1/merchant/$merchantId/unifiedcheckout/payment-otp',
-        requestType: HttpVerb.POST,
-        body: requestBody.toMap());
+      authority: _basePath,
+      path: 'api/v1/merchant/$merchantId/unifiedcheckout/payment-otp',
+      requestType: HttpVerb.POST,
+      body: requestBody.toMap(),
+    );
   }
 
   Future<ApiEndPoint> verifyOtp({required VerifyOtpBody request}) {

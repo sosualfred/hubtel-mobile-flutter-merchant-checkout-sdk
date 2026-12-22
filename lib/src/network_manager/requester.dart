@@ -28,8 +28,6 @@ class Requester {
 
     var headers = endPoint.headers;
 
-    log('${endPoint.requestType.toString()} Request Initiated : ${endPoint.address} \nParams: ${endPoint.body} \nHeaders $headers');
-
     var timeOutDuration = const Duration(seconds: 60);
 
     try {
@@ -40,7 +38,11 @@ class Requester {
     }
 
     try {
-      log('Response with code : ${_response.statusCode} for ${endPoint.requestType.toString()} >> ${endPoint.address} with params ${endPoint.body} : \nResponse >> ${_response.body}');
+      // Never log headers or bodies: they carry the API key and card details.
+      log(
+        '${endPoint.requestType.name} ${endPoint.path}: ${_response.statusCode}',
+        name: 'HubtelCheckout',
+      );
 
       var jsonResponse = json.decode(_response.body);
 
@@ -89,40 +91,30 @@ class Requester {
     }
   }
 
-  Response formatErrorMessage(dynamic error, String defaultErrorMessage) {
-    String? message;
-    Map<String, dynamic> data = {};
-    ApiResult apiResult = ApiResult.Error;
+  Response formatErrorMessage(Object error, String defaultErrorMessage) {
+    final (apiResult, message) = switch (error) {
+      HandshakeException() => (ApiResult.Error, NetworkStrings.handShakeError),
+      CertificateException() => (
+        ApiResult.Error,
+        NetworkStrings.certificateError,
+      ),
+      TlsException() => (
+        ApiResult.Error,
+        'SSL error occurred ${error.message}',
+      ),
+      FormatException() => (ApiResult.Error, NetworkStrings.formatError),
+      TimeoutException() => (
+        ApiResult.NoInternet,
+        NetworkStrings.connectionTimeOut,
+      ),
+      // http reports lost connections as ClientException.
+      IOException() || http.ClientException() => (
+        ApiResult.NoInternet,
+        NetworkStrings.internetError,
+      ),
+      _ => (ApiResult.Error, defaultErrorMessage),
+    };
 
-    switch (error.runtimeType) {
-      case SocketException:
-      case HttpException:
-      case RedirectException:
-      case WebSocketException:
-        apiResult = ApiResult.NoInternet;
-        message = NetworkStrings.internetError;
-        break;
-      case FormatException:
-        apiResult = ApiResult.Error;
-        message = NetworkStrings.formatError;
-        break;
-      case HandshakeException:
-        message = NetworkStrings.handShakeError;
-        break;
-      case CertificateException:
-        message = NetworkStrings.certificateError;
-        break;
-      case TlsException:
-        message = 'SSL error occurred ${error?.message ?? ''}';
-        break;
-      case TimeoutException:
-        apiResult = ApiResult.NoInternet;
-        message = NetworkStrings.connectionTimeOut;
-        break;
-      default:
-        message = message ?? defaultErrorMessage;
-    }
-
-    return Response(apiResult: apiResult, response: data);
+    return Response(apiResult: apiResult, response: {'message': message});
   }
 }

@@ -1,8 +1,7 @@
-
 import '../../network_manager/network_manager.dart';
 import 'business_info.dart';
 
-class ChannelFetchResponse  extends Serializable{
+class ChannelFetchResponse extends Serializable {
   List<String>? channels;
   String? businessId;
   String? businessName;
@@ -21,7 +20,7 @@ class ChannelFetchResponse  extends Serializable{
     this.businessLogoUrl,
     this.requireNationalID,
     this.isHubtelInternalMerchant,
-    this.requireMobileMoneyOTP
+    this.requireMobileMoneyOTP,
   });
 
   factory ChannelFetchResponse.fromJson(Map<String, dynamic>? json) {
@@ -32,12 +31,15 @@ class ChannelFetchResponse  extends Serializable{
       businessLogoUrl: json?['businessLogoUrl'] as String?,
       requireNationalID: json?['requireNationalID'] as bool?,
       isHubtelInternalMerchant: json?['isHubtelInternalMerchant'] as bool?,
-      requireMobileMoneyOTP: json?['requireMobileMoneyOTP'] as bool?
+      requireMobileMoneyOTP: json?['requireMobileMoneyOTP'] as bool?,
     );
   }
 
-  BusinessInfo getBusinessInfo(){
-    return BusinessInfo(businessName: businessName ?? "", businessImageUrl: businessLogoUrl ?? "");
+  BusinessInfo getBusinessInfo() {
+    return BusinessInfo(
+      businessName: businessName ?? "",
+      businessImageUrl: businessLogoUrl ?? "",
+    );
   }
 
   Map<String, dynamic> toJson() {

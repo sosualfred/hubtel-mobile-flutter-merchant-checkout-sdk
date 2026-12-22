@@ -1,6 +1,4 @@
-import 'dart:developer';
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '/src/extensions/widget_extensions.dart';
 import '/src/network_manager/network_manager.dart';
 import '/src/platform/models/models.dart';
@@ -10,9 +8,9 @@ import '/src/ux/view_model/checkout_view_model.dart';
 import '/src/resources/checkout_strings.dart';
 
 class NewMandateIdScreen extends StatefulWidget {
-  NewMandateIdScreen({required this.momoRequest, super.key});
+  const NewMandateIdScreen({required this.momoRequest, super.key});
 
-  MobileMoneyPaymentRequest momoRequest;
+  final MobileMoneyPaymentRequest momoRequest;
 
   @override
   State<NewMandateIdScreen> createState() => _NewMandateIdScreenState();
@@ -78,8 +76,9 @@ class _NewMandateIdScreenState extends State<NewMandateIdScreen> {
                   const SizedBox(height: Dimens.paddingDefault),
                   Text(
                     CheckoutStrings.gMoneyInstructionsHeading,
-                    style: AppTextStyle.body2()
-                        .copyWith(fontWeight: FontWeight.bold),
+                    style: AppTextStyle.body2().copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: Dimens.paddingDefault),
                   Text(
@@ -95,7 +94,7 @@ class _NewMandateIdScreenState extends State<NewMandateIdScreen> {
     );
   }
 
-  _makeCheckoutPayment() async {
+  Future<void> _makeCheckoutPayment() async {
     widget.showLoadingDialog(context: context, text: "Please Wait");
 
     widget.momoRequest.mandateId = state.value.id;
@@ -113,13 +112,19 @@ class _NewMandateIdScreenState extends State<NewMandateIdScreen> {
 
       Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (context) => CheckStatusScreen(
-              checkoutResponse: data ?? MomoResponse()),
+        CheckoutPageRoute(
+          builder: (context) =>
+              CheckStatusScreen(checkoutResponse: data ?? MomoResponse()),
         ),
       );
     } else {
-      widget.showErrorDialog(context: context, message: response.message, onOkayTap: (){Navigator.pop(context);});
+      widget.showErrorDialog(
+        context: context,
+        message: response.message,
+        onOkayTap: () {
+          Navigator.pop(context);
+        },
+      );
     }
   }
 }
@@ -131,29 +136,16 @@ class NewMandateIdScreenState extends ValueNotifier<MandateScreenUiModel> {
 
   bool get validated => value.isButtonEnabled;
 
-  onIdChanged(String id) {
+  void onIdChanged(String id) {
     value.id = id;
     value.isButtonEnabled = value.id.length >= 5;
-    log(value.id, name: '$runtimeType');
     notifyListeners();
   }
 
-  submit() {}
+  void submit() {}
 }
 
 class MandateScreenUiModel {
-  bool _isButtonEnabled = false;
-  String _id = '';
-
-  bool get isButtonEnabled => _isButtonEnabled;
-
-  set isButtonEnabled(bool value) {
-    _isButtonEnabled = value;
-  }
-
-  String get id => _id;
-
-  set id(String value) {
-    _id = value;
-  }
+  bool isButtonEnabled = false;
+  String id = '';
 }

@@ -2,8 +2,9 @@ import '../platform/models/models.dart';
 import '../resources/resources.dart';
 
 class CheckoutUtils {
-  static String mapApiWalletProviderNameToKnowName(
-      {required String providerName}) {
+  static String mapApiWalletProviderNameToKnowName({
+    required String providerName,
+  }) {
     final nameOfProvider = providerName.toLowerCase();
     if (nameOfProvider.contains(CheckoutStrings.mtn)) {
       return CheckoutStrings.mtnMobileMoney;
@@ -23,41 +24,46 @@ class CheckoutUtils {
   static MomoProvider getProvider({required String providerString}) {
     if (providerString.toLowerCase().contains("mtn")) {
       return MomoProvider(
-          name: "MTN",
-          logoUrl: "",
-          alias: "mtn-gh",
-          receiveMoneyPromptValue: "mtn-gh",
-          preapprovalConfirmValue: "",
-          directDebitValue: "mtn-gh-direct-debit");
-    }
-
-    if (providerString.toLowerCase().contains("airtel")) {
-      return MomoProvider(
-          name: "Airtel Tigo",
-          logoUrl: "",
-          alias: "airtelTigo",
-          receiveMoneyPromptValue: "tigo-gh",
-          preapprovalConfirmValue: "",
-          directDebitValue: "tigo-gh-direct-debit");
-    }
-
-    if (providerString.toLowerCase().contains("voda") || providerString.toLowerCase().contains("telecel")) {
-      return MomoProvider(
-          name: "Vodafone",
-          logoUrl: "",
-          alias: "vodafone",
-          receiveMoneyPromptValue: "vodafone-gh",
-          preapprovalConfirmValue: "",
-          directDebitValue: "vodafone-gh-direct-debit");
-    }
-
-    return MomoProvider(
         name: "MTN",
         logoUrl: "",
         alias: "mtn-gh",
         receiveMoneyPromptValue: "mtn-gh",
         preapprovalConfirmValue: "",
-        directDebitValue: "mtn-gh-direct-debit");
+        directDebitValue: "mtn-gh-direct-debit",
+      );
+    }
+
+    if (providerString.toLowerCase().contains("airtel")) {
+      return MomoProvider(
+        name: "Airtel Tigo",
+        logoUrl: "",
+        alias: "airtelTigo",
+        receiveMoneyPromptValue: "tigo-gh",
+        preapprovalConfirmValue: "",
+        directDebitValue: "tigo-gh-direct-debit",
+      );
+    }
+
+    if (providerString.toLowerCase().contains("voda") ||
+        providerString.toLowerCase().contains("telecel")) {
+      return MomoProvider(
+        name: "Vodafone",
+        logoUrl: "",
+        alias: "vodafone",
+        receiveMoneyPromptValue: "vodafone-gh",
+        preapprovalConfirmValue: "",
+        directDebitValue: "vodafone-gh-direct-debit",
+      );
+    }
+
+    return MomoProvider(
+      name: "MTN",
+      logoUrl: "",
+      alias: "mtn-gh",
+      receiveMoneyPromptValue: "mtn-gh",
+      preapprovalConfirmValue: "",
+      directDebitValue: "mtn-gh-direct-debit",
+    );
   }
 
   static String mapProviderNameToShortName({required String providerName}) {

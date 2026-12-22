@@ -1,35 +1,36 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'core_ui.dart';
 
 class InputField extends StatefulWidget {
-  const InputField(
-      {super.key,
-      required this.hintText,
-      this.onChanged,
-      this.validator,
-      this.prefixWidget,
-      this.suffixWidget,
-      this.onSuffixTap,
-      this.onTap,
-      this.showClearContentSuffixIcon = false,
-      this.inputType,
-      this.maxLength,
-      this.maxLines,
-      this.minLines,
-      this.expands = false,
-      this.autofocus = false,
-      this.enabled = true,
-      this.readOnly = false,
-      this.hasFill = false,
-      this.controller,
-      this.contentPadding,
-      this.inputFormatters,
-      this.focusedBorder,
-      this.focusBorderColor,
-      this.node,
-      this.isPassword = false});
+  const InputField({
+    super.key,
+    required this.hintText,
+    this.onChanged,
+    this.validator,
+    this.prefixWidget,
+    this.suffixWidget,
+    this.onSuffixTap,
+    this.onTap,
+    this.showClearContentSuffixIcon = false,
+    this.inputType,
+    this.maxLength,
+    this.maxLines,
+    this.minLines,
+    this.expands = false,
+    this.autofocus = false,
+    this.enabled = true,
+    this.readOnly = false,
+    this.hasFill = false,
+    this.controller,
+    this.contentPadding,
+    this.inputFormatters,
+    this.focusedBorder,
+    this.focusBorderColor,
+    this.node,
+    this.isPassword = false,
+  });
 
   final String hintText;
   final TextEditingController? controller;
@@ -86,11 +87,13 @@ class _InputFieldState extends State<InputField> {
         fillColor: widget.hasFill
             ? HubtelColors.neutral.shade400
             : HubtelColors.neutral.shade50,
-        focusedBorder: widget.focusedBorder ??
+        focusedBorder:
+            widget.focusedBorder ??
             OutlineInputBorder(
               borderSide: BorderSide(
-                  color: widget.focusBorderColor ?? HubtelColors.springGreen,
-                  width: 1),
+                color: widget.focusBorderColor ?? HubtelColors.springGreen,
+                width: 1,
+              ),
               borderRadius: BorderRadius.circular(Dimens.inputBorderRadius),
             ),
         enabledBorder: OutlineInputBorder(
@@ -145,12 +148,11 @@ class MobileNumberInputPrefix extends StatelessWidget {
       width: 45,
       height: 30,
       child: Center(
-          child: Text(
-        countryCode,
-        style: const TextStyle(
-          fontWeight: FontWeight.bold,
+        child: Text(
+          countryCode,
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-      )),
+      ),
     );
   }
 }
